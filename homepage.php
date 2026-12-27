@@ -698,7 +698,13 @@ $solar_expense_chart = array_fill(0, 12, 0);
 $solar_pending_labels = [];
 $solar_pending_chart = [];
 
-if ($role === 'solar_admin') {
+if (
+    $role === 'solar_admin' ||
+    (
+        $role === 'super_admin' &&
+        $selected_dashboard === 'solar'
+    )
+) {
     $stmt = $conn->prepare('SELECT COUNT(*) AS total FROM tbl_solar_inquiry WHERE inq_date >= ? AND inq_date < ?');
     $stmt->bind_param('ss', $solar_month_start, $solar_month_end);
     $stmt->execute();
@@ -793,8 +799,10 @@ include 'header.php';
 ?>
 
 
-<?php if ($role === 'super_admin'): ?>
-
+<?php if (
+    $role === 'super_admin' &&
+    $selected_dashboard === 'shul'
+): ?>
 
 <!-- =====================================================
      SUPER ADMIN DASHBOARD
@@ -1307,7 +1315,14 @@ include 'header.php';
 
 
 
-<?php elseif ($role === 'solar_admin'): ?>
+<?php elseif (
+    $role === 'solar_admin' ||
+    (
+        $role === 'super_admin' &&
+        $selected_dashboard === 'solar'
+    )
+): ?>
+
 
 <!-- =========================================================
      SOLAR ADMIN DASHBOARD
@@ -1441,7 +1456,12 @@ include 'header.php';
 
 
 
-<?php elseif ($role === 'HR'): ?>
+<?php elseif ($role === 'HR' || 
+    (
+        $role === 'super_admin' &&
+        $selected_dashboard === 'HR'
+    ) 
+) : ?>
 
 <?php
     include __DIR__ . '/hr-dashboard-data.php';
@@ -1482,8 +1502,10 @@ include 'header.php';
 
 
 
-<?php if ($role === 'super_admin'): ?>
-
+<?php if (
+    $role === 'super_admin' &&
+    $selected_dashboard === 'shul'
+): ?>
 
 <!-- =====================================================
      SUPER ADMIN JAVASCRIPT

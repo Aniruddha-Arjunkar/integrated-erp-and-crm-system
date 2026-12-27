@@ -25,6 +25,39 @@ if (!isset($conn) || !($conn instanceof mysqli)) {
 
 $role = $_SESSION['role'] ?? '';
 
+
+/* =========================================================
+   DASHBOARD SWITCHING
+========================================================= */
+
+if (
+    $role === 'super_admin' &&
+    isset($_GET['dashboard'])
+) {
+
+    $requested_dashboard = $_GET['dashboard'];
+
+    if (
+        in_array(
+            $requested_dashboard,
+            ['shul', 'HR', 'solar'],
+            true
+        )
+    ) {
+
+        $_SESSION['selected_dashboard'] =
+            $requested_dashboard;
+    }
+
+    header("Location: homepage.php");
+    exit();
+}
+
+$selected_dashboard =
+    $_SESSION['selected_dashboard'] ?? 'shul';
+
+
+
 /* ---------------------------
    HEADER USER
 ---------------------------- */
@@ -342,7 +375,6 @@ if (
 
         </div>
 
-
         <div class="shul-header-actions">
 
             <!-- SEARCH -->
@@ -520,22 +552,55 @@ if (
 
 <!-- DASHBOARD -->
 
-<li>
+<?php if ($role === 'super_admin'): ?>
 
-<a
-    href="homepage.php"
-    class="active"
->
+<li class="sub-menu">
 
-🏠
+    <a href="javascript:void(0);">
 
-<span>
-    Dashboard
-</span>
+        🏠
 
-</a>
+        <span>Dashboard</span>
+
+    </a>
+
+    <ul class="sub">
+
+        <li>
+            <a href="homepage.php?dashboard=shul"
+               class="<?= $selected_dashboard === 'shul' ? 'active' : ''; ?>">
+                SHUL Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="homepage.php?dashboard=HR"
+               class="<?= $selected_dashboard === 'HR' ? 'active' : ''; ?>">
+                HR Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="homepage.php?dashboard=solar"
+               class="<?= $selected_dashboard === 'solar' ? 'active' : ''; ?>">
+                ☀ SOLAR Dashboard
+            </a>
+        </li>
+
+    </ul>
 
 </li>
+
+<?php else: ?>
+
+<li>
+    <a href="homepage.php">
+        🏠
+        <span>Dashboard</span>
+    </a>
+</li>
+
+<?php endif; ?>
 
 <!-- CHAT -->
 

@@ -13,11 +13,7 @@ $errors = array();
 
 
 // connect to the database
-<<<<<<< HEAD
-$db = mysqli_connect('localhost', 'root', '', 'shulventures_shulvent');
-=======
 $db = mysqli_connect('localhost', 'root', '', 'complate_shul');
->>>>>>> d57ce61 (Updated project files)
 
 
 // REGISTER USER
