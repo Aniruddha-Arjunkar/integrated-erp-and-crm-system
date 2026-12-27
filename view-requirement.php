@@ -276,25 +276,28 @@ $total_records = mysqli_num_rows($result);
 
                                 <!-- ACTION -->
 
-                                <td class="view-client-actions">
+                                <td class="req-action-cell">
 
                                     <button
                                         type="button"
-                                        class="table-record-action-btn"
-                                        onclick="window.location.href='view-requirement-detail.php?id=<?= $id; ?>';"
+                                        class="table-record-action-btn req-action-trigger"
+                                        aria-haspopup="true"
+                                        aria-expanded="false"
+                                        onclick="toggleRequirementActions(this)"
                                     >
-                                        View
+                                        Actions
                                     </button>
 
-                                    <br><br>
-
-                                    <button
-                                        type="button"
-                                        class="table-record-action-close-btn"
-                                        onclick="window.location.href='delete2.php?id=<?= $id; ?>';"
-                                    >
-                                        Close
-                                    </button>
+                                    <div class="req-action-menu" style="display:none;">
+                                        <a
+                                            class="req-action-menu-item req-action-view"
+                                            href="view-requirement-detail.php?id=<?= urlencode((string) $id); ?>"
+                                        >View</a>
+                                        <a
+                                            class="req-action-menu-item req-action-close"
+                                            href="delete2.php?id=<?= urlencode((string) $id); ?>"
+                                        >Close</a>
+                                    </div>
                                 </td>
                             </tr>
 
@@ -312,7 +315,6 @@ $total_records = mysqli_num_rows($result);
                                     colspan="10"
                                     class="view-client-no-data"
                                 >
-
                                     No current requirements found.
 
                                 </td>
@@ -525,6 +527,70 @@ document.addEventListener(
     }
 );
 
+</script>
+
+<script>
+/* Requirement row actions use the same floating dropdown behavior as
+   solar-view-inquiry.php while keeping requirement-specific class names. */
+let activeRequirementMenu = null;
+
+function closeRequirementActions() {
+    if (!activeRequirementMenu) return;
+
+    const menu = activeRequirementMenu;
+    const trigger = menu._reqTrigger;
+    if (menu._reqParent) menu._reqParent.appendChild(menu);
+    menu.style.display = 'none';
+    menu.style.visibility = '';
+    menu.style.position = '';
+    menu.style.left = '';
+    menu.style.top = '';
+    menu.style.maxHeight = '';
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    activeRequirementMenu = null;
+}
+
+function toggleRequirementActions(button) {
+    const menu = button._reqMenu || button.parentElement.querySelector('.req-action-menu');
+    if (!menu) return;
+    button._reqMenu = menu;
+
+    const wasActive = activeRequirementMenu === menu;
+    closeRequirementActions();
+    if (wasActive) return;
+
+    menu._reqParent = menu.parentElement;
+    menu._reqTrigger = button;
+    document.body.appendChild(menu);
+    menu.style.position = 'fixed';
+    menu.style.display = 'flex';
+    menu.style.visibility = 'hidden';
+    menu.style.maxHeight = Math.max(100, window.innerHeight - button.getBoundingClientRect().bottom - 24) + 'px';
+    activeRequirementMenu = menu;
+
+    const rect = button.getBoundingClientRect();
+    const left = Math.max(10, Math.min(rect.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 10));
+    const top = Math.min(rect.bottom + 7, window.innerHeight - menu.offsetHeight - 10);
+    menu.style.left = left + 'px';
+    menu.style.top = Math.max(10, top) + 'px';
+    menu.style.visibility = 'visible';
+    button.setAttribute('aria-expanded', 'true');
+}
+
+document.addEventListener('click', function (event) {
+    if (activeRequirementMenu &&
+        !activeRequirementMenu.contains(event.target) &&
+        !event.target.closest('.req-action-trigger')) {
+        closeRequirementActions();
+    }
+});
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeRequirementActions();
+});
+
+window.addEventListener('scroll', closeRequirementActions, true);
+window.addEventListener('resize', closeRequirementActions);
 </script>
 
 

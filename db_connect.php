@@ -16,5 +16,4 @@ if (!$conn) {
 // mysqli_close($conn);   
 // IMPORTANT: UTF-8 support
 mysqli_set_charset($conn, "utf8mb4");
-
 ?>
