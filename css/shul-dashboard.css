@@ -3954,7 +3954,7 @@ button.primary6 {
 
 .view-clients-table th:nth-child(6),
 .view-clients-table td:nth-child(6) {
-    width: 145px;.view-clients-table tbody td 
+    width: 145px; 
 }
 
 .view-clients-table th:nth-child(7),
@@ -4283,7 +4283,7 @@ font-size: 14px;
 
     font-size: 13px;
     font-weight: 600;
-
+    
     transition: all 0.2s ease;
 }
 

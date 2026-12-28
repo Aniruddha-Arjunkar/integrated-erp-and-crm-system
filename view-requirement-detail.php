@@ -1,144 +1,134 @@
 <?php
 session_start();
+
 if (!isset($_SESSION['email'])) {
-    $_SESSION['msg'] = "You must log in first";
-    header('location:login.php');
+    $_SESSION['msg'] = 'You must log in first';
+    header('Location: login.php');
+    exit();
 }
+
 if (isset($_GET['logout'])) {
     session_destroy();
-    unset($_SESSION['email']);
-    header('location:login.php');
+    header('Location: login.php');
+    exit();
 }
+
 require_once 'db_connect.php';
-include 'header.php';
 
-// Validate and sanitize the ID parameter from the URL
-if (isset($_GET['id'])) {
-    $id = mysqli_real_escape_string($conn, $_GET['id']);
-
-    // Fetch associate details from the database
-    $sql = "SELECT * FROM tbl_requirement WHERE Id = $id";
-    $result = mysqli_query($conn, $sql);
-
-    if (mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
-        // Display associate details
-        $company_name = $row['company_name'];
-        $location = $row['location'];
-        $education = $row['education'];
-        $job_profile = $row['job_profile'];
-        $no_of_positions = $row['no_of_positions'];
-        $position_level = $row['position_level'];
-        $years_of_experience =$row['years_of_experience'];
-        $job_description = $row['job_description'];
-        $skills_required = $row['skills_required'];
-        $open_date = $row['open_date'];
-        $close_date = $row['close_date'];
-        $select_candidate = $row['select_candidate'];
-        
-       
-    } else { 
-        echo "No reqirement found with the given ID."; 
-        exit(); 
-    } 
-} else { 
-    echo "ID parameter is missing."; 
-    exit(); 
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$id) {
+    http_response_code(400);
+    exit('A valid requirement ID is required.');
 }
+
+$stmt = mysqli_prepare($conn, 'SELECT * FROM tbl_requirement WHERE Id = ?');
+mysqli_stmt_bind_param($stmt, 'i', $id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$row = mysqli_fetch_assoc($result);
+mysqli_stmt_close($stmt);
+
+if (!$row) {
+    http_response_code(404);
+    exit('Requirement not found.');
+}
+
+$value = static function ($key) use ($row) {
+    $text = trim((string) ($row[$key] ?? ''));
+    return $text !== '' ? htmlspecialchars($text, ENT_QUOTES, 'UTF-8') : 'Not provided';
+};
+
+include 'header.php';
 ?>
 
+<main id="main-consultancy-content" class="req-detail-page">
+    <section class="out-wrapper">
+        <div class="cons-view-data-page req-detail-shell">
+            <div class="req-detail-heading">
+                <div class="req-detail-title-wrap">
+                    <div class="req-detail-eyebrow">CONSULTANCY · REQUIREMENTS</div>
+                    <h1 class="req-detail-title"><span aria-hidden="true">📋</span> Requirement Details</h1>
+                    <p class="req-detail-subtitle">Review the role information and hiring timeline.</p>
+                </div>
 
-<body>
-    <!-- Main content start -->
-    <section id="main-content">
-        <section class="wrapper">
-            <div class="table-agile-info">
-                <div class="panel">
-                    <div class="panel-heading">
-                        Requirement Details
-                    </div>
-                    <div class="panel-body">
-                        <table class="table">
-                            <tbody>
-                                <tr>
-                                    <td><strong>Company Name:</strong></td>
-                                    <td><?= htmlspecialchars($company_name); ?></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Location:</strong></td>
-                                    <td><?= htmlspecialchars($location); ?></td>
-                                </tr>
-                                
-                                 <tr>
-                                    <td><strong>Education:</strong></td>
-                                    <td><?= htmlspecialchars($education); ?></td>
-                                </tr>
-                                
-                                <tr>
-                                    <td><strong>Job Profile:</strong></td>
-                                    <td><?= htmlspecialchars($job_profile); ?></td>
-                                </tr>
-                                
-                                <tr>
-                                    <td><strong>No. of Position:</strong></td>
-                                    <td><?= htmlspecialchars($no_of_positions); ?></td>
-                                </tr>
-                                
-                                
-                                <tr>
-                                    <td><strong>Position Level:</strong></td>
-                                    <td><?= htmlspecialchars($position_level); ?></td>
-                                </tr>
-                                
-                                 <tr>
-                                    <td><strong>Years of Experience:</strong></td>
-                                    <td><?= htmlspecialchars($years_of_experience); ?></td>
-                                </tr>
-                    
-                                <tr>
-                                    <td><strong>Job Description:</strong></td>
-                                    <td><?= htmlspecialchars($job_description); ?></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Skills Required:</strong></td>
-                                    <td><?= htmlspecialchars($skills_required); ?></td>
-                                </tr>
-
-                                
-                               <tr>
-                                    <td><strong>Open Date:</strong></td>
-                                    <td><?= htmlspecialchars($open_date); ?></td>
-                                </tr>
-                               
-                               <tr>
-                                    <td><strong>Close Date:</strong></td>
-                                    <td><?= htmlspecialchars($close_date ?? ''); ?></td>
-                                </tr>
-                                
-                                 <tr>
-                                    <td><strong>Select Candidate:</strong></td>
-                                    <td><?= htmlspecialchars($select_candidate); ?></td>
-                                </tr>
-
-                            </tbody>
-                        </table>
-                       <button type="button" class="btn-back" onclick="window.location.href='add-requirement.php';">Close</button>
-<a href="update-requirement.php?id=<?=$id;?>" class="btn-warning">Update</a>
-
-                    </div>
+                <div class="req-detail-actions">
+                    <a class="req-detail-back" href="view-requirement.php">
+                        <span aria-hidden="true">←</span> Back
+                    </a>
+                    <a class="req-detail-update" href="update-requirement.php?id=<?= (int) $id; ?>">
+                        <span aria-hidden="true">✎</span> Update Requirement
+                    </a>
                 </div>
             </div>
-        </section>
-    </section>
-    <!-- Main content end -->
 
+            <section class="req-detail-hero">
+                <div class="req-detail-company-mark" aria-hidden="true">🏢</div>
+                <div class="req-detail-hero-copy">
+                    <span class="req-detail-label">COMPANY</span>
+                    <h2><?= $value('company_name'); ?></h2>
+                    <p><?= $value('job_profile'); ?></p>
+                </div>
+                <div class="req-detail-id-pill">Requirement #<?= (int) $id; ?></div>
+            </section>
+
+            <div class="req-detail-grid">
+                <section class="req-detail-card req-detail-overview">
+                    <div class="req-detail-card-heading">
+                        <span class="req-detail-card-icon" aria-hidden="true">✦</span>
+                        <div><h2>Role overview</h2><p>Position and candidate profile</p></div>
+                    </div>
+                    <dl class="req-detail-facts">
+                        <div><dt>Location</dt><dd><?= $value('location'); ?></dd></div>
+                        <div><dt>Open positions</dt><dd><?= $value('no_of_positions'); ?></dd></div>
+                        <div><dt>Position level</dt><dd><?= $value('position_level'); ?></dd></div>
+                        <div><dt>Experience</dt><dd><?= $value('years_of_experience'); ?></dd></div>
+                        <div><dt>Education</dt><dd><?= $value('education'); ?></dd></div>
+                        <div><dt>Selected candidate</dt><dd><?= $value('select_candidate'); ?></dd></div>
+                    </dl>
+                </section>
+
+                <section class="req-detail-card req-detail-timeline">
+                    <div class="req-detail-card-heading">
+                        <span class="req-detail-card-icon req-detail-calendar-icon" aria-hidden="true">◷</span>
+                        <div><h2>Hiring timeline</h2><p>Requirement availability dates</p></div>
+                    </div>
+                    <div class="req-detail-date-list">
+                        <div class="req-detail-date-item">
+                            <span class="req-detail-date-dot"></span>
+                            <div><span>Open date</span><strong><?= $value('open_date'); ?></strong></div>
+                        </div>
+                        <div class="req-detail-date-item req-detail-date-end">
+                            <span class="req-detail-date-dot"></span>
+                            <div><span>Close date</span><strong><?= $value('close_date'); ?></strong></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="req-detail-card req-detail-wide-card">
+                    <div class="req-detail-card-heading">
+                        <span class="req-detail-card-icon" aria-hidden="true">▤</span>
+                        <div><h2>Job description</h2><p>Responsibilities and role context</p></div>
+                    </div>
+                    <div class="req-detail-rich-text"><?= nl2br($value('job_description')); ?></div>
+                </section>
+
+                <section class="req-detail-card req-detail-wide-card req-detail-skills-card">
+                    <div class="req-detail-card-heading">
+                        <span class="req-detail-card-icon" aria-hidden="true">✧</span>
+                        <div><h2>Skills required</h2><p>Experience and capabilities requested</p></div>
+                    </div>
+                    <div class="req-detail-rich-text"><?= nl2br($value('skills_required')); ?></div>
+                </section>
+            </div>
+        </div>
+    </section>
+</main>
 
 <script src="js/bootstrap.js"></script>
 <script src="js/jquery.dcjqaccordion.2.7.js"></script>
 <script src="js/scripts.js"></script>
 <script src="js/jquery.slimscroll.js"></script>
 <script src="js/jquery.nicescroll.js"></script>
-<!--[if lte IE 8]><script language="javascript" type="text/javascript" src="js/flot-chart/excanvas.min.js"></script><![endif]-->
 <script src="js/jquery.scrollTo.js"></script>
 </body>
 </html>

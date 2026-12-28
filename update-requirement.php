@@ -57,19 +57,19 @@ if (isset($_GET['id'])) {
 
 <body>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="main-consultancy-content">
+<section class="out-wrapper">
 
-<div class="reg-w3">
+<div class="inner-wrapper">
 
-    <div class="refollowup-card">
+    <div class="universal-form">
 
         <!-- Header -->
-        <div class="refollowup-header">
+        <div class="con-form-header">
 
-            <div class="refollowup-title">
+            <div class="form-title">
 
-                <span class="phone-icon">✏️</span>
+                <span class="con-form-header-icon">✏️</span>
 
                 <div>
                     <h2>Update Requirement</h2>
@@ -81,14 +81,14 @@ if (isset($_GET['id'])) {
         </div>
 
         <!-- Form -->
-        <form action="" method="post" class="refollowup-form">
+        <form action="" method="post" class="con-actual-form">
 
             <input type="hidden"
                    name="id"
                    value="<?= htmlspecialchars($id); ?>">
 
             <!-- Company Name -->
-            <div class="form-group">
+            <div class="con-actual-form-group">
                 <label>Company Name <span>*</span></label>
 
                 <input type="text"
@@ -99,7 +99,7 @@ if (isset($_GET['id'])) {
             </div>
 
             <!-- Location -->
-            <div class="form-group">
+            <div class="con-actual-form-group">
                 <label>Location <span>*</span></label>
 
                 <input type="text"
@@ -110,7 +110,7 @@ if (isset($_GET['id'])) {
             </div>
 
             <!-- Position Level -->
-            <div class="form-group">
+            <div class="con-actual-form-group">
                 <label>Position Level <span>*</span></label>
 
                 <select id="position_level"
@@ -133,7 +133,7 @@ if (isset($_GET['id'])) {
             </div>
 
             <!-- Experience -->
-            <div class="form-group"
+            <div class="con-actual-form-group"
                  id="experience_div"
                  style="<?= ($position_level == 'Experienced') ? 'display:block;' : 'display:none;'; ?>">
 
@@ -145,9 +145,9 @@ if (isset($_GET['id'])) {
                        min="0"
                        value="<?= htmlspecialchars($years_of_experience); ?>">
             </div>
-
+          <div class="con-actual-form-row">
             <!-- Number of Positions -->
-            <div class="form-group">
+            <div class="con-actual-form-group">
                 <label>Number of Positions <span>*</span></label>
 
                 <input type="number"
@@ -159,7 +159,7 @@ if (isset($_GET['id'])) {
             </div>
 
             <!-- Job Profile -->
-            <div class="form-group">
+            <div class="con-actual-form-group">
                 <label>Job Profile <span>*</span></label>
 
                 <input type="text"
@@ -168,29 +168,32 @@ if (isset($_GET['id'])) {
                        required
                        value="<?= htmlspecialchars($job_profile); ?>">
             </div>
+          </div>
 
             <!-- Job Description -->
-            <div class="form-group full-width">
+            <div class="con-actual-form-group">
                 <label>Job Description <span>*</span></label>
 
                 <textarea name="job_description"
                           placeholder="Enter job description"
+                          style="min-height: 75px !important;"
                           required><?= htmlspecialchars($job_description); ?></textarea>
             </div>
 
             <!-- Skills -->
-            <div class="form-group">
+            <div class="con-actual-form-group">
                 <label>Skills Required <span>*</span></label>
 
-                <input type="text"
+                <textarea
                        name="skills_required"
                        placeholder="Enter required skills"
-                       required
-                       value="<?= htmlspecialchars($skills_required); ?>">
+                       style="min-height: 75px !important;"
+                       required><?= htmlspecialchars($skills_required); ?></textarea>
             </div>
 
+            <div class="con-actual-form-row">
             <!-- Education -->
-            <div class="form-group">
+            <div class="con-actual-form-group">
                 <label>Education <span>*</span></label>
 
                 <input type="text"
@@ -200,10 +203,23 @@ if (isset($_GET['id'])) {
                        value="<?= htmlspecialchars($education); ?>">
             </div>
 
-            <!-- Dates -->
-            <div class="form-row">
+            <!-- Select Candidate -->
+            <div class="con-actual-form-group">
+                <label>Select Candidate <span>*</span></label>
 
-                <div class="form-group">
+                <input type="number"
+                       name="select_candidate"
+                       placeholder="Enter candidate count"
+                       required
+                       min="0"
+                       value="<?= htmlspecialchars($select_candidate); ?>">
+            </div>
+            </div>
+
+            <!-- Dates -->
+            <div class="con-actual-form-row">
+
+                <div class="con-actual-form-group">
                     <label>Open Date <span>*</span></label>
 
                     <input type="date"
@@ -212,7 +228,7 @@ if (isset($_GET['id'])) {
                            value="<?= htmlspecialchars($open_date); ?>">
                 </div>
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Close Date <span>*</span></label>
 
                     <input type="date"
@@ -223,22 +239,11 @@ if (isset($_GET['id'])) {
 
             </div>
 
-            <!-- Select Candidate -->
-            <div class="form-group">
-                <label>Select Candidate <span>*</span></label>
-
-                <input type="number"
-                       name="select_candidate"
-                       placeholder="Enter candidate count"
-                       required
-                       min="0"
-                       value="<?= htmlspecialchars($select_candidate); ?>">
-            </div>
 
             <!-- Submit -->
             <button type="submit"
                     name="update"
-                    class="submit-btn">
+                    class="form-submit-btn">
 
                 <span>✏️</span>
                 Update Requirement
@@ -308,7 +313,7 @@ if (isset($_GET['id'])) {
 </section>
 </section>
 
-<?php include 'footer.php'; ?>
+<!-- <?php include 'footer.php'; ?> -->
 
 <script src="js/bootstrap.js"></script>
 <script src="js/jquery.dcjqaccordion.2.7.js"></script>
