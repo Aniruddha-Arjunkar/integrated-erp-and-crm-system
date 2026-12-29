@@ -70,107 +70,41 @@ $row = mysqli_fetch_assoc($result);
 
 mysqli_stmt_close($stmt);
 
+$candidateCell = static function ($key) use ($row) {
+    $value = trim((string) ($row[$key] ?? ''));
+    return $value === '' ? '-' : htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+};
+
 ?>
-<style>
-    /* Candidate Action Buttons */
-.candidate-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 25px;
-    padding: 15px 0;
-    flex-wrap: wrap;
-}
+<section id="main-consultancy-content">
 
-.candidate-actions .btn {
-    min-width: 140px;
-    height: 40px;
-    padding: 10px 18px;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-    border: none;
-    transition: all 0.2s ease;
-}
+    <section class="out-wrapper">
 
-/* PCA Agreed */
-.candidate-actions .btn-pca-agreed {
-    background: #28a745;
-    color: #fff;
-}
-
-.candidate-actions .btn-pca-agreed:hover {
-    background: #218838;
-    color: #fff;
-}
-
-/* PCA Not Agreed */
-.candidate-actions .btn-pca-not-agreed {
-    background: #dc3545;
-    color: #fff;
-}
-
-.candidate-actions .btn-pca-not-agreed:hover {
-    background: #c82333;
-    color: #fff;
-}
-
-/* Update */
-.candidate-actions .btn-update {
-    background: #f0ad4e;
-    color: #fff;
-}
-
-.candidate-actions .btn-update:hover {
-    background: #ec971f;
-    color: #fff;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .candidate-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .candidate-actions .btn {
-        width: 100%;
-    }
-}
-</style>
-
-<section id="main-content">
-
-    <section class="wrapper">
-
-        <div class="view-clients-page">
+        <div class="cons-view-data-page candidate-details-page">
 
             <!-- =================================================
                  PAGE HEADER
             ================================================== -->
 
-            <div class="view-clients-header">
+            <div class="cons-view-data-page-header">
 
-                <div class="view-clients-title-wrap">
+                <div class="cons-view-title-wrap">
 
-                    <h1 class="view-clients-title">
+                    <h1 class="cons-table-title">
 
-                        <span class="view-clients-title-icon">
+                        <span class="cons-table-title-icon">
                             👤
                         </span>
-
                         Candidate Details
-
                     </h1>
 
-                    <p class="view-clients-subtitle">
+                    <p class="cons-table-subtitle">
                         View candidate personal, education and experience details
                     </p>
 
                 </div>
 
-                <span class="view-clients-count">
+                <span class="cons-record-count">
 
                     Candidate ID:
                     <span>
@@ -186,7 +120,7 @@ mysqli_stmt_close($stmt);
                  MAIN CARD
             ================================================== -->
 
-            <div class="view-clients-card">
+            <div class="cons-table-card">
 
 
                 <!-- =================================================
@@ -196,17 +130,15 @@ mysqli_stmt_close($stmt);
                 <div class="view-client-section">
 
                     <div class="view-client-section-header">
-
                         <h3>
                             👤 Personal Details
                         </h3>
-
                     </div>
 
 
                     <div class="view-clients-table-wrapper">
 
-                        <table class="view-clients-table">
+                        <table class="view-clients-table candidate-personal-table">
 
                             <thead>
 
@@ -229,61 +161,37 @@ mysqli_stmt_close($stmt);
 
                                     <td class="view-client-name">
 
-                                        <?= htmlspecialchars(
-                                            $row['name'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('name'); ?>
 
                                     </td>
 
                                     <td class="view-client-phone">
 
-                                        <?= htmlspecialchars(
-                                            $row['phone'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('phone'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['email'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('email'); ?>
 
                                     </td>
 
                                     <td class="view-client-date-cell">
 
-                                        <?= htmlspecialchars(
-                                            $row['dob'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('dob'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['address'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('address'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['gender'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('gender'); ?>
 
                                     </td>
 
@@ -315,7 +223,7 @@ mysqli_stmt_close($stmt);
 
                     <div class="view-clients-table-wrapper">
 
-                        <table class="view-clients-table">
+                        <table class="view-clients-table candidate-education-table">
 
                             <thead>
 
@@ -338,19 +246,11 @@ mysqli_stmt_close($stmt);
                                     </td>
 
                                     <td>
-                                        <?= htmlspecialchars(
-                                            $row['ten_th_year_of_passing'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('ten_th_year_of_passing'); ?>
                                     </td>
 
                                     <td>
-                                        <?= htmlspecialchars(
-                                            $row['ten_th_percentage'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('ten_th_percentage'); ?>
                                     </td>
 
                                 </tr>
@@ -363,19 +263,11 @@ mysqli_stmt_close($stmt);
                                     </td>
 
                                     <td>
-                                        <?= htmlspecialchars(
-                                            $row['twelve_th_year_of_passing'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('twelve_th_year_of_passing'); ?>
                                     </td>
 
                                     <td>
-                                        <?= htmlspecialchars(
-                                            $row['twelve_th_percentage'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('twelve_th_percentage'); ?>
                                     </td>
 
                                 </tr>
@@ -406,7 +298,7 @@ mysqli_stmt_close($stmt);
 
                     <div class="view-clients-table-wrapper">
 
-                        <table class="view-clients-table">
+                        <table class="view-clients-table candidate-education-table">
 
                             <thead>
 
@@ -426,31 +318,19 @@ mysqli_stmt_close($stmt);
 
                                     <td class="view-client-service">
 
-                                        <?= htmlspecialchars(
-                                            $row['graduation'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('graduation'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['graduation_year_of_passing'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('graduation_year_of_passing'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['graduation_percentage'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('graduation_percentage'); ?>
 
                                     </td>
 
@@ -482,7 +362,7 @@ mysqli_stmt_close($stmt);
 
                     <div class="view-clients-table-wrapper">
 
-                        <table class="view-clients-table">
+                        <table class="view-clients-table candidate-education-table">
 
                             <thead>
 
@@ -502,31 +382,19 @@ mysqli_stmt_close($stmt);
 
                                     <td class="view-client-service">
 
-                                        <?= htmlspecialchars(
-                                            $row['post_graduation'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('post_graduation'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['post_graduation_year_of_passing'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('post_graduation_year_of_passing'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['post_graduation_percentage'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('post_graduation_percentage'); ?>
 
                                     </td>
 
@@ -556,9 +424,9 @@ mysqli_stmt_close($stmt);
                     </div>
 
 
-                    <div class="view-clients-table-wrapper">
+                    <div class="view-clients-table-wrapper candidate-experience-wrapper">
 
-                        <table class="view-clients-table">
+                        <table class="view-clients-table candidate-experience-table">
 
                             <thead>
 
@@ -579,31 +447,19 @@ mysqli_stmt_close($stmt);
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['experience'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('experience'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['experience_description'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('experience_description'); ?>
 
                                     </td>
 
                                     <td>
 
-                                        <?= htmlspecialchars(
-                                            $row['skills'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
+                                        <?= $candidateCell('skills'); ?>
 
                                     </td>
 
@@ -623,7 +479,7 @@ mysqli_stmt_close($stmt);
                                         <?php } else { ?>
 
                                             <span class="view-client-no-data">
-                                                No Resume
+                                                -
                                             </span>
 
                                         <?php } ?>
@@ -672,7 +528,6 @@ mysqli_stmt_close($stmt);
                     </a>
 
                 </div>
-
 
             </div>
 

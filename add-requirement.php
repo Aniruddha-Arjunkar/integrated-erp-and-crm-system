@@ -332,14 +332,9 @@ include 'header.php';
 
                         </div>
 
-
                     </div>
 
-
-
                     <!-- Job Description -->
-
-                    
 
                         <div class="con-actual-form-group full-width">
 
@@ -353,9 +348,6 @@ include 'header.php';
                             ></textarea>
 
                         </div>
-
-                    
-
 
 
                     <!-- Skills + Education -->
@@ -374,17 +366,9 @@ include 'header.php';
                                 required
                                 value=""
                             >
-
                         </div>
 
-
-                    
-
-
-
                     <!-- Open Date -->
-
-                    
 
                         <div class="con-actual-form-group">
 
