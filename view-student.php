@@ -15,26 +15,28 @@ if (isset($_GET['logout'])) {
 }
 
 require_once 'db_connect.php';
+$studentFlash = $_SESSION['student_flash'] ?? '';
+unset($_SESSION['student_flash']);
 include 'header.php';
 ?>
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-    <section class="wrapper">
+    <section class="out-wrapper">
 
-        <div class="view-clients-page">
+        <div class="cons-view-data-page">
 
             <!-- =================================================
                  PAGE HEADER
             ================================================== -->
 
-            <div class="view-clients-header">
+            <div class="cons-view-data-page-header">
 
-                <div class="view-clients-title-wrap">
+                <div class="cons-view-title-wrap">
 
-                    <h1 class="view-clients-title">
+                    <h1 class="cons-table-title">
 
-                        <span class="view-clients-title-icon">
+                        <span class="cons-table-title-icon">
                             🎓
                         </span>
 
@@ -42,7 +44,7 @@ include 'header.php';
 
                     </h1>
 
-                    <p class="view-clients-subtitle">
+                    <p class="cons-table-subtitle">
                         View and manage all student records
                     </p>
 
@@ -70,7 +72,7 @@ include 'header.php';
                     $count_row['total'];
                 ?>
 
-                <span class="view-clients-count">
+                <span class="cons-record-count">
 
                     <?= $total_records; ?>
 
@@ -88,7 +90,13 @@ include 'header.php';
                  CARD
             ================================================== -->
 
-            <div class="view-clients-card">
+            <div class="cons-table-card">
+
+                <?php if ($studentFlash !== '') { ?>
+                    <div class="student-added-notice" role="status">
+                        <?= htmlspecialchars($studentFlash, ENT_QUOTES, 'UTF-8'); ?>
+                    </div>
+                <?php } ?>
 
 
                 <!-- =================================================
@@ -98,8 +106,7 @@ include 'header.php';
                 <form
                     method="post"
                     action=""
-                    class="view-clients-filter"
-                >
+                    class="view-clients-filter">
 
                     <div class="view-client-search-wrap">
 
@@ -112,8 +119,7 @@ include 'header.php';
                             id="txt_searchall"
                             class="view-client-search"
                             placeholder="Search name, mobile, city, skills..."
-                            autocomplete="off"
-                        >
+                            autocomplete="off">
 
                     </div>
 
@@ -125,200 +131,55 @@ include 'header.php';
                 ================================================== -->
 
                 <div
-                    class="view-clients-table-wrapper"
-                    id="scrollable-content"
-                >
+                    class="cons-table-wrapper"
+                    id="scrollable-content">
 
                     <table
-                        class="view-clients-table"
-                        id="studentsTable"
-                    >
-
+                        class="cons-actual-table"
+                        id="studentsTable">
                         <thead>
-
                             <tr>
-
                                 <th>Sr. No.</th>
-
                                 <th>Name</th>
-
                                 <th>Mobile No.</th>
-
                                 <th>City</th>
-
                                 <th>Graduation</th>
-
                                 <th>Skills</th>
-
                                 <th>Experience</th>
-
                                 <th>Action</th>
-
                             </tr>
-
                         </thead>
-
 
                         <tbody>
 
-                        <?php
+                            <?php
 
-                        $sql = "
+                            $sql = "
                             SELECT *
                             FROM tbl_registration
                             ORDER BY Id DESC
                         ";
 
-                        $result = mysqli_query(
-                            $conn,
-                            $sql
-                        );
+                            $result = mysqli_query(
+                                $conn,
+                                $sql
+                            );
 
 
-                        if (!$result) {
+                            if (!$result) {
 
                             ?>
 
-                            <tr>
-
-                                <td
-                                    colspan="8"
-                                    class="view-client-no-data"
-                                >
-
-                                    Database Error:
-                                    <?= htmlspecialchars(
-                                        mysqli_error($conn)
-                                    ); ?>
-
-                                </td>
-
-                            </tr>
-
-                            <?php
-
-                        } elseif (
-                            mysqli_num_rows($result) > 0
-                        ) {
-
-                            $i = 1;
-
-                            while (
-                                $row =
-                                mysqli_fetch_assoc($result)
-                            ) {
-
-                                ?>
-
                                 <tr>
 
-                                    <!-- SR NO -->
+                                    <td
+                                        colspan="8"
+                                        class="view-client-no-data">
 
-                                    <td class="view-client-sr">
-
-                                        <?= $i++; ?>
-
-                                    </td>
-
-
-                                    <!-- NAME -->
-
-                                    <td class="view-client-name">
-
+                                        Database Error:
                                         <?= htmlspecialchars(
-                                            $row['name'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
+                                            mysqli_error($conn)
                                         ); ?>
-
-                                    </td>
-
-
-                                    <!-- MOBILE -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['phone'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- CITY -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['address'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- GRADUATION -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['graduation'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- SKILLS -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['skills'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- EXPERIENCE -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['experience'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- ACTION -->
-
-                                    <td>
-
-                                        <a
-                                            href="view.php?id=<?= (int)$row['Id']; ?>"
-                                            class="view-client-view-btn"
-                                        >
-                                            View
-                                        </a>
-                                        <br>
-                                        <br>
-
-                                        <a
-                                            href="delete_stu.php?id=<?= (int)$row['Id']; ?>"
-                                            class="view-client-defaulter-btn"
-                                            onclick="return confirm('Are you sure you want to delete this record?');"
-                                        >
-                                            Delete
-                                        </a>
 
                                     </td>
 
@@ -326,30 +187,160 @@ include 'header.php';
 
                                 <?php
 
-                            }
+                            } elseif (
+                                mysqli_num_rows($result) > 0
+                            ) {
 
-                        } else {
+                                $i = 1;
 
-                            ?>
+                                while (
+                                    $row =
+                                    mysqli_fetch_assoc($result)
+                                ) {
 
-                            <tr>
+                                ?>
 
-                                <td
-                                    colspan="8"
-                                    class="view-client-no-data"
-                                >
+                                    <tr>
 
-                                    No student records found.
+                                        <!-- SR NO -->
 
-                                </td>
+                                        <td class="view-client-sr">
 
-                            </tr>
+                                            <?= $i++; ?>
+
+                                        </td>
+
+
+                                        <!-- NAME -->
+
+                                        <td class="view-client-name">
+
+                                            <?= htmlspecialchars(
+                                                $row['name'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- MOBILE -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['phone'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- CITY -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['address'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- GRADUATION -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['graduation'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- SKILLS -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['skills'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- EXPERIENCE -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['experience'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- ACTION -->
+
+                                        <td class="req-action-cell">
+                                            <button
+                                                type="button"
+                                                class="table-record-action-btn req-action-trigger"
+                                                aria-haspopup="true"
+                                                aria-expanded="false"
+                                                onclick="toggleRequirementActions(this)">
+                                                Actions
+                                            </button>
+                                            <div class="req-action-menu" style="display:none;">
+                                                <a
+                                                    href="view.php?id=<?= (int)$row['Id']; ?>"
+                                                    class="req-action-menu-item req-action-view">
+                                                    View
+                                                </a>
+
+
+                                                <a
+                                                    href="delete_stu.php?id=<?= (int)$row['Id']; ?>"
+                                                    class="req-action-menu-item req-action-close"
+                                                    onclick="return confirm('Are you sure you want to delete this record?');">
+                                                    Delete
+                                                </a>
+                                            </div>
+                                        </td>
+
+                                    </tr>
+
+                                <?php
+
+                                }
+                            } else {
+
+                                ?>
+
+                                <tr>
+
+                                    <td
+                                        colspan="8"
+                                        class="view-client-no-data">
+                                        No student records found.
+                                    </td>
+
+                                </tr>
 
                             <?php
 
-                        }
+                            }
 
-                        ?>
+                            ?>
 
                         </tbody>
 
@@ -364,13 +355,11 @@ include 'header.php';
 
                 <div
                     class="view-client-bottom-scroll"
-                    id="viewClientBottomScroll"
-                >
+                    id="viewClientBottomScroll">
 
                     <div
                         class="view-client-bottom-scroll-inner"
-                        id="viewClientBottomScrollInner"
-                    ></div>
+                        id="viewClientBottomScrollInner"></div>
 
                 </div>
 
@@ -388,164 +377,226 @@ include 'header.php';
 ========================================================= -->
 
 <script>
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
+            const searchInput =
+                document.getElementById(
+                    "txt_searchall"
+                );
 
-        const searchInput =
-            document.getElementById(
-                "txt_searchall"
-            );
+            const table =
+                document.getElementById(
+                    "studentsTable"
+                );
 
-        const table =
-            document.getElementById(
-                "studentsTable"
-            );
-
-        if (
-            !searchInput ||
-            !table
-        ) {
-            return;
-        }
-
-
-        const tbody =
-            table.querySelector("tbody");
+            if (
+                !searchInput ||
+                !table
+            ) {
+                return;
+            }
 
 
-        function filterRows() {
+            const tbody =
+                table.querySelector("tbody");
 
-            const filter =
-                searchInput.value
+
+            function filterRows() {
+
+                const filter =
+                    searchInput.value
                     .toLowerCase()
                     .trim();
 
-            const rows =
-                tbody.querySelectorAll("tr");
+                const rows =
+                    tbody.querySelectorAll("tr");
 
 
-            rows.forEach(
-                function (row) {
+                rows.forEach(
+                    function(row) {
 
-                    const noData =
-                        row.querySelector(
-                            ".view-client-no-data"
-                        );
+                        const noData =
+                            row.querySelector(
+                                ".view-client-no-data"
+                            );
 
-                    if (noData) {
-                        return;
-                    }
+                        if (noData) {
+                            return;
+                        }
 
 
-                    const rowText =
-                        row.innerText
+                        const rowText =
+                            row.innerText
                             .toLowerCase();
 
 
-                    if (
-                        filter === "" ||
-                        rowText.includes(filter)
-                    ) {
+                        if (
+                            filter === "" ||
+                            rowText.includes(filter)
+                        ) {
 
-                        row.style.display = "";
+                            row.style.display = "";
 
-                    } else {
+                        } else {
 
-                        row.style.display = "none";
+                            row.style.display = "none";
+
+                        }
 
                     }
+                );
+
+            }
+
+
+            searchInput.addEventListener(
+                "input",
+                filterRows
+            );
+
+        }
+    );
+
+
+    /* =========================================================
+       BOTTOM SCROLLBAR SYNC
+    ========================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            const bottomScroll =
+                document.getElementById(
+                    "viewClientBottomScroll"
+                );
+
+            const bottomInner =
+                document.getElementById(
+                    "viewClientBottomScrollInner"
+                );
+
+            const tableWrapper =
+                document.querySelector(
+                    ".view-clients-table-wrapper"
+                );
+
+
+            if (
+                !bottomScroll ||
+                !bottomInner ||
+                !tableWrapper
+            ) {
+                return;
+            }
+
+
+            function updateScrollWidth() {
+
+                bottomInner.style.width =
+                    tableWrapper.scrollWidth + "px";
+
+            }
+
+
+            updateScrollWidth();
+
+
+            window.addEventListener(
+                "resize",
+                updateScrollWidth
+            );
+
+
+            bottomScroll.addEventListener(
+                "scroll",
+                function() {
+
+                    tableWrapper.scrollLeft =
+                        bottomScroll.scrollLeft;
+
+                }
+            );
+
+
+            tableWrapper.addEventListener(
+                "scroll",
+                function() {
+
+                    bottomScroll.scrollLeft =
+                        tableWrapper.scrollLeft;
 
                 }
             );
 
         }
+    );
+</script>
 
+<script>
+/* Requirement row actions use the same floating dropdown behavior as
+   solar-view-inquiry.php while keeping requirement-specific class names. */
+let activeRequirementMenu = null;
 
-        searchInput.addEventListener(
-            "input",
-            filterRows
-        );
+function closeRequirementActions() {
+    if (!activeRequirementMenu) return;
 
+    const menu = activeRequirementMenu;
+    const trigger = menu._reqTrigger;
+    if (menu._reqParent) menu._reqParent.appendChild(menu);
+    menu.style.display = 'none';
+    menu.style.visibility = '';
+    menu.style.position = '';
+    menu.style.left = '';
+    menu.style.top = '';
+    menu.style.maxHeight = '';
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    activeRequirementMenu = null;
+}
+
+function toggleRequirementActions(button) {
+    const menu = button._reqMenu || button.parentElement.querySelector('.req-action-menu');
+    if (!menu) return;
+    button._reqMenu = menu;
+
+    const wasActive = activeRequirementMenu === menu;
+    closeRequirementActions();
+    if (wasActive) return;
+
+    menu._reqParent = menu.parentElement;
+    menu._reqTrigger = button;
+    document.body.appendChild(menu);
+    menu.style.position = 'fixed';
+    menu.style.display = 'flex';
+    menu.style.visibility = 'hidden';
+    menu.style.maxHeight = Math.max(100, window.innerHeight - button.getBoundingClientRect().bottom - 24) + 'px';
+    activeRequirementMenu = menu;
+
+    const rect = button.getBoundingClientRect();
+    const left = Math.max(10, Math.min(rect.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 10));
+    const top = Math.min(rect.bottom + 7, window.innerHeight - menu.offsetHeight - 10);
+    menu.style.left = left + 'px';
+    menu.style.top = Math.max(10, top) + 'px';
+    menu.style.visibility = 'visible';
+    button.setAttribute('aria-expanded', 'true');
+}
+
+document.addEventListener('click', function (event) {
+    if (activeRequirementMenu &&
+        !activeRequirementMenu.contains(event.target) &&
+        !event.target.closest('.req-action-trigger')) {
+        closeRequirementActions();
     }
-);
+});
 
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeRequirementActions();
+});
 
-/* =========================================================
-   BOTTOM SCROLLBAR SYNC
-========================================================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-
-        const bottomScroll =
-            document.getElementById(
-                "viewClientBottomScroll"
-            );
-
-        const bottomInner =
-            document.getElementById(
-                "viewClientBottomScrollInner"
-            );
-
-        const tableWrapper =
-            document.querySelector(
-                ".view-clients-table-wrapper"
-            );
-
-
-        if (
-            !bottomScroll ||
-            !bottomInner ||
-            !tableWrapper
-        ) {
-            return;
-        }
-
-
-        function updateScrollWidth() {
-
-            bottomInner.style.width =
-                tableWrapper.scrollWidth + "px";
-
-        }
-
-
-        updateScrollWidth();
-
-
-        window.addEventListener(
-            "resize",
-            updateScrollWidth
-        );
-
-
-        bottomScroll.addEventListener(
-            "scroll",
-            function () {
-
-                tableWrapper.scrollLeft =
-                    bottomScroll.scrollLeft;
-
-            }
-        );
-
-
-        tableWrapper.addEventListener(
-            "scroll",
-            function () {
-
-                bottomScroll.scrollLeft =
-                    tableWrapper.scrollLeft;
-
-            }
-        );
-
-    }
-);
-
+window.addEventListener('scroll', closeRequirementActions, true);
+window.addEventListener('resize', closeRequirementActions);
 </script>
 
 
@@ -558,5 +609,5 @@ document.addEventListener(
 <script src="js/search.js"></script>
 
 </body>
-</html>
 
+</html>

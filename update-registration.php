@@ -174,7 +174,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header("location: view-student.php");
         exit;
-
     } else {
 
         $_SESSION['msg'] =
@@ -188,24 +187,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      MAIN CONTENT
 ========================= -->
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-    <section class="wrapper">
+    <section class="out-wrapper">
 
-        <div class="reg-w3">
+        <div class="inner-wrapper">
 
-            <div class="refollowup-card">
+            <div class="universal-form">
 
 
                 <!-- =========================
                      MAIN HEADER
                 ========================= -->
 
-                <div class="refollowup-header">
+                <div class="con-form-header">
 
-                    <div class="refollowup-title">
+                    <div class="form-title">
 
-                        <span class="phone-icon">✏️</span>
+                        <span class="con-form-header-icon">✏️</span>
 
                         <div>
                             <h2>Update All Details</h2>
@@ -224,23 +223,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <form
                     action="update-registration.php?id=<?php echo $Id; ?>"
                     method="POST"
-                    class="refollowup-form"
-                >
+                    class="con-actual-form">
 
 
                     <!-- =========================
                          PERSONAL DETAILS
                     ========================= -->
 
-                    <div class="refollowup-header">
+                    <div class="form-input-section-title">
 
-                        <div class="refollowup-title">
+                        <div class="input-section-title">
 
-                            <span class="phone-icon">👤</span>
+                            <span class="input-section-title-icon">👤</span>
 
                             <div>
                                 <h2>Personal Details</h2>
-                                <p>Personal information</p>
+                                <!-- <p>Personal information</p> -->
                             </div>
 
                         </div>
@@ -248,85 +246,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
 
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Name</label>
 
                             <input
                                 type="text"
                                 name="name"
-                                value="<?php echo htmlspecialchars($row['name']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['name']); ?>">
 
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Mobile No.</label>
 
                             <input
                                 type="text"
                                 name="phone"
-                                value="<?php echo htmlspecialchars($row['phone']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['phone']); ?>">
 
                         </div>
 
                     </div>
 
+                    <div class="con-actual-form-group">
 
-                    <div class="form-row">
+                        <label>Email</label>
 
-                        <div class="form-group">
-
-                            <label>Email</label>
-
-                            <input
-                                type="email"
-                                name="email"
-                                value="<?php echo htmlspecialchars($row['email']); ?>"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>Date of Birth</label>
-
-                            <input
-                                type="date"
-                                name="dob"
-                                value="<?php echo htmlspecialchars($row['dob']); ?>"
-                            >
-
-                        </div>
+                        <input
+                            type="email"
+                            name="email"
+                            value="<?php echo htmlspecialchars($row['email']); ?>">
 
                     </div>
 
+                    <div class="con-actual-form-row">
 
-                    <div class="form-row">
-
-                        <div class="form-group full-width">
-
-                            <label>Address</label>
-
-                            <textarea
-                                name="address"
-                                required
-                            ><?php echo htmlspecialchars($row['address']); ?></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-row">
-
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Gender</label>
 
@@ -334,28 +294,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                                 <option
                                     value="Male"
-                                    <?php echo ($row['gender'] == 'Male') ? 'selected' : ''; ?>
-                                >
+                                    <?php echo ($row['gender'] == 'Male') ? 'selected' : ''; ?>>
                                     Male
                                 </option>
 
                                 <option
                                     value="Female"
-                                    <?php echo ($row['gender'] == 'Female') ? 'selected' : ''; ?>
-                                >
+                                    <?php echo ($row['gender'] == 'Female') ? 'selected' : ''; ?>>
                                     Female
                                 </option>
 
                                 <option
                                     value="Other"
-                                    <?php echo ($row['gender'] == 'Other') ? 'selected' : ''; ?>
-                                >
+                                    <?php echo ($row['gender'] == 'Other') ? 'selected' : ''; ?>>
                                     Other
                                 </option>
-
                             </select>
-
                         </div>
+
+
+                        <div class="con-actual-form-group">
+
+                            <label>Date of Birth</label>
+
+                            <input
+                                type="date"
+                                name="dob"
+                                value="<?php echo htmlspecialchars($row['dob']); ?>">
+                        </div>
+                    </div>
+
+                    <div class="con-actual-form-group full-width">
+
+                        <label>Address</label>
+
+                        <textarea
+                            name="address"
+                            required><?php echo htmlspecialchars($row['address']); ?></textarea>
 
                     </div>
 
@@ -364,15 +339,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                          EDUCATION DETAILS
                     ========================= -->
 
-                    <div class="refollowup-header">
+                    <div class="form-input-section-title">
 
-                        <div class="refollowup-title">
+                        <div class="input-section-title">
 
-                            <span class="phone-icon">🎓</span>
+                            <span class="input-section-title-icon">🎓</span>
 
                             <div>
                                 <h2>Education Details</h2>
-                                <p>Academic qualification details</p>
+                                <!-- <p>Academic qualification details</p> -->
                             </div>
 
                         </div>
@@ -380,60 +355,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
 
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>10th Year of Passing</label>
 
                             <input
                                 type="text"
                                 name="ten_th_year_of_passing"
-                                value="<?php echo htmlspecialchars($row['ten_th_year_of_passing']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['ten_th_year_of_passing']); ?>">
 
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>10th Percentage</label>
 
                             <input
                                 type="text"
                                 name="ten_th_percentage"
-                                value="<?php echo htmlspecialchars($row['ten_th_percentage']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['ten_th_percentage']); ?>">
 
                         </div>
 
                     </div>
 
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>12th Year of Passing</label>
 
                             <input
                                 type="text"
                                 name="twelve_th_year_of_passing"
-                                value="<?php echo htmlspecialchars($row['twelve_th_year_of_passing']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['twelve_th_year_of_passing']); ?>">
 
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>12th Percentage</label>
 
                             <input
                                 type="text"
                                 name="twelve_th_percentage"
-                                value="<?php echo htmlspecialchars($row['twelve_th_percentage']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['twelve_th_percentage']); ?>">
 
                         </div>
 
@@ -444,15 +415,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                          GRADUATION DETAILS
                     ========================= -->
 
-                    <div class="refollowup-header">
+                    <div class="form-input-section-title">
 
-                        <div class="refollowup-title">
+                        <div class="input-section-title">
 
-                            <span class="phone-icon">📚</span>
+                            <span class="input-section-title-icon">📚</span>
 
                             <div>
                                 <h2>Graduation Details</h2>
-                                <p>Graduation qualification details</p>
+                                <!-- <p>Graduation qualification details</p> -->
                             </div>
 
                         </div>
@@ -460,66 +431,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
 
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Graduation</label>
 
                             <input
                                 type="text"
                                 name="graduation"
-                                value="<?php echo htmlspecialchars($row['graduation']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['graduation']); ?>">
 
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Graduation Year of Passing</label>
 
                             <input
                                 type="text"
                                 name="graduation_year_of_passing"
-                                value="<?php echo htmlspecialchars($row['graduation_year_of_passing']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['graduation_year_of_passing']); ?>">
 
                         </div>
 
                     </div>
 
 
-                    <div class="form-row">
 
-                        <div class="form-group">
 
-                            <label>Graduation Percentage</label>
+                    <div class="con-actual-form-group">
 
-                            <input
-                                type="text"
-                                name="graduation_percentage"
-                                value="<?php echo htmlspecialchars($row['graduation_percentage']); ?>"
-                            >
+                        <label>Graduation Percentage</label>
 
-                        </div>
+                        <input
+                            type="text"
+                            name="graduation_percentage"
+                            value="<?php echo htmlspecialchars($row['graduation_percentage']); ?>">
 
                     </div>
+
+
 
 
                     <!-- =========================
                          POST GRADUATION DETAILS
                     ========================= -->
 
-                    <div class="refollowup-header">
+                    <div class="form-input-section-title">
 
-                        <div class="refollowup-title">
+                        <div class="input-section-title">
 
-                            <span class="phone-icon">🎓</span>
+                            <span class="input-section-title-icon">🎓</span>
 
                             <div>
                                 <h2>Post-Graduation Details</h2>
-                                <p>Post-graduation qualification details</p>
+                                <!-- <p>Post-graduation qualification details</p> -->
                             </div>
 
                         </div>
@@ -527,66 +495,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
 
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Post-Graduation</label>
 
                             <input
                                 type="text"
                                 name="post_graduation"
-                                value="<?php echo htmlspecialchars($row['post_graduation']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['post_graduation']); ?>">
 
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Post-Graduation Year of Passing</label>
 
                             <input
                                 type="text"
                                 name="post_graduation_year_of_passing"
-                                value="<?php echo htmlspecialchars($row['post_graduation_year_of_passing']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['post_graduation_year_of_passing']); ?>">
 
                         </div>
 
                     </div>
 
 
-                    <div class="form-row">
 
-                        <div class="form-group">
 
-                            <label>Post-Graduation Percentage</label>
+                    <div class="con-actual-form-group">
 
-                            <input
-                                type="text"
-                                name="post_graduation_percentage"
-                                value="<?php echo htmlspecialchars($row['post_graduation_percentage']); ?>"
-                            >
+                        <label>Post-Graduation Percentage</label>
 
-                        </div>
+                        <input
+                            type="text"
+                            name="post_graduation_percentage"
+                            value="<?php echo htmlspecialchars($row['post_graduation_percentage']); ?>">
 
                     </div>
+
+
 
 
                     <!-- =========================
                          EXPERIENCE DETAILS
                     ========================= -->
 
-                    <div class="refollowup-header">
+                    <div class="form-input-section-title">
 
-                        <div class="refollowup-title">
+                        <div class="input-section-title">
 
-                            <span class="phone-icon">💼</span>
+                            <span class="input-section-title-icon">💼</span>
 
                             <div>
                                 <h2>Experience Details</h2>
-                                <p>Professional experience and skills</p>
+                                <!-- <p>Professional experience and skills</p> -->
                             </div>
 
                         </div>
@@ -596,48 +561,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Experience</label>
 
                             <input
                                 type="text"
                                 name="experience"
-                                value="<?php echo htmlspecialchars($row['experience']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['experience']); ?>">
 
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Skills</label>
 
                             <input
                                 type="text"
                                 name="skills"
-                                value="<?php echo htmlspecialchars($row['skills']); ?>"
-                            >
+                                value="<?php echo htmlspecialchars($row['skills']); ?>">
 
                         </div>
 
                     </div>
 
 
-                    <div class="form-row">
 
-                        <div class="form-group full-width">
 
-                            <label>Experience Description</label>
+                    <div class="con-actual-form-group">
 
-                            <textarea
-                                name="experience_description"
-                            ><?php echo htmlspecialchars($row['experience_description']); ?></textarea>
+                        <label>Experience Description</label>
 
-                        </div>
-
+                        <textarea
+                            name="experience_description"><?php echo htmlspecialchars($row['experience_description']); ?>
+                        </textarea>
                     </div>
-
 
                     <!-- =========================
                          SUBMIT
@@ -645,8 +604,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <button
                         type="submit"
-                        class="submit-btn"
-                    >
+                        class="form-submit-btn">
                         <span>✏️</span>
                         Update All Details
                     </button>
@@ -675,6 +633,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <script src="js/jquery.scrollTo.js"></script>
 
 </body>
+
 </html>
 
 <?php

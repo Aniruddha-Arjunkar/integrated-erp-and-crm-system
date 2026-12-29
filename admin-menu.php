@@ -159,7 +159,7 @@
                 <span>Registration</span>
             </a>
             <ul class="sub">
-                <!--<li><a href="add-registration.php">Student Registration Form</a></li>-->
+                <li><a href="add-student.php">Add Student</a></li>
                 <li><a href="view-student.php">View Student</a></li>
             </ul>
         </li>

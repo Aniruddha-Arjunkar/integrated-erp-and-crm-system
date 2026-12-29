@@ -1694,6 +1694,12 @@ if (
 <ul class="sub">
 
 <li>
+<a href="add-student.php">
+    Add Student
+</a>
+</li>
+
+<li>
 <a href="view-student.php">
     View Student
 </a>

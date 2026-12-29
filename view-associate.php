@@ -102,18 +102,18 @@ $total_records = mysqli_num_rows($result);
              SEARCH
         ================================================== -->
 
-        <div class="table-data-filter-section">
+        <div class="view-clients-filter">
 
-            <div class="view-record-search-wrap">
+            <div class="view-client-search-wrap">
 
-                <span class="view-records-search-icon">
+                <span class="view-client-search-icon">
                     🔍
                 </span>
 
                 <input
                     type="text"
                     id="txt_searchall"
-                    class="table-record-search"
+                    class="view-client-search"
                     placeholder="Search company, location, contact person, mobile, email..."
                     autocomplete="off"
                 >
