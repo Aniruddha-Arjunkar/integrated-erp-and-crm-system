@@ -207,6 +207,7 @@
 .con-actual-form-group input[type="number"],
 .con-actual-form-group input[type="date"],
 .con-actual-form-group input[type="tel"],
+.con-actual-form-group input[type="time"],
 .con-actual-form-group select,
 .con-actual-form-group textarea {
     width: 100%;
@@ -239,7 +240,6 @@
     color: #14264d;
     font-family: Arial, sans-serif;
     font-size: 14.5px;
-
     outline: none;
     transition: all 0.2s ease;
     min-height: 66px;
@@ -2108,9 +2108,9 @@
     }
 }
 
-/*=============================================== */
-/*========= Associate update forms ==============*/
-/*=============================================== */
+/*========================================================= */
+/*================ Associate update forms =================*/
+/*========================================================= */
 
 #main-consultancy-content.associate-form-page {
     padding: clamp(12px, 3vw, 40px);
@@ -2306,10 +2306,6 @@
 /*============================= ADD STUDENT PAGE CSS ==================================== */
 /*======================================================================================= */
 
-.add-student-page .out-wrapper {
-    padding: 18px 20px 34px;
-}
-
 .add-student-shell {
     max-width: 1180px;
     padding: 30px;
@@ -2373,7 +2369,7 @@
     font-size: 13px;
     font-weight: 750;
     text-decoration: none !important;
-    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease; 
 }
 
 .add-student-back:hover,
@@ -2673,14 +2669,3 @@
         width: 100%;
     }
 }
-
-
-
-
-
-
-
-
-
-
-

@@ -31,122 +31,122 @@ if (!$result) {
 ?>
 
 <body>
-<section id="main-content">
+    <section id="main-consultancy-content">
 
-    <div class="view-clients-page">
-<div class="view-clients-header">
-    <div class="view-clients-title-wrap">
-        <h1 class="view-clients-title">
-            <i class="fa fa-calendar view-clients-title-icon"></i>
-            Interviews Today & Tomorrow
-        </h1>
+        <div class="cons-view-data-page">
+            <div class="cons-view-data-page-header">
+                <div class="cons-view-title-wrap">
+                    <h1 class="cons-table-title">
+                        <i class="fa fa-calendar cons-table-title-icon"></i>
+                        Interviews Today & Tomorrow
+                    </h1>
 
-        
-    </div>
 
-    <div class="view-clients-count">
-        <?= mysqli_num_rows($result); ?> Interviews
-    </div>
-</div>
+                </div>
 
-        <div class="view-clients-card">
-
-            <div class="view-clients-table-wrapper">
-
-               <table class="view-clients-table">
-                  <thead>
-    <tr>
-        <th>Sr No.</th>
-        <th>Candidate Name</th>
-        <th>Company Name</th>
-        <th>Position</th>
-        <th>Interview Date</th>
-        <th>Interview Time</th>
-        <th>Managed By</th>
-        <th>Remark</th>
-        <th>Round</th>
-        <th>Action</th>
-    </tr>
-</thead>
-                    <tbody>
-                      <?php 
-$srNo = 1;
-
-while ($row = mysqli_fetch_assoc($result)): 
-    $rowClass = '';
-                            if ($row['interview_date'] == $today) {
-                                $rowClass = 'today';
-                            } elseif ($row['interview_date'] == $tomorrow) {
-                                $rowClass = 'tomorrow';
-                            }
-                        ?>
-                       <tr class="<?= $rowClass; ?>">
-
-    <td class="view-client-sr">
-        <?= $srNo++; ?>
-    </td>
-
-    <td class="view-client-name">
-    <a href="view-agreement-details.php?id=<?= $row['candidate_id']; ?>">
-        <?= htmlspecialchars($row['candidate_name']); ?>
-    </a>
-</td>
-                            <td><?= htmlspecialchars($row['company_name']); ?></td>
-                          <td class="view-client-service">
-    <?= htmlspecialchars($row['position']); ?>
-</td>
-                     <td class="view-client-date-cell">
-    <?= htmlspecialchars($row['interview_date']); ?>
-</td>
-                            <td><?= htmlspecialchars($row['interview_time']); ?></td>
-                            <td><?= htmlspecialchars($row['hr_name']); ?></td>
-                            <td><?= htmlspecialchars($row['remark']); ?></td>
-                            <td>Round <?= $row['interview_round']; ?></td>
-                         <td class="view-client-action">
-
-    <a
-        href="update-interview.php?id=<?= $row['interview_id']; ?>"
-        class="view-client-update-btn"
-    >
-        <i class="fa fa-edit"></i>
-        Update
-    </a>
-
-</td>
-                        </tr>
-                        <?php endwhile; ?>
-                    </tbody>
-                </table>
+                <div class="cons-record-count">
+                    <?= mysqli_num_rows($result); ?> Interviews
+                </div>
             </div>
-        </div>
+
+            <div class="cons-table-card">
+
+                <div class="cons-table-wrapper">
+
+                    <table class="cons-actual-table">
+                        <thead>
+                            <tr>
+                                <th>Sr No.</th>
+                                <th>Candidate Name</th>
+                                <th>Company Name</th>
+                                <th>Position</th>
+                                <th>Interview Date</th>
+                                <th>Interview Time</th>
+                                <th>Managed By</th>
+                                <th>Remark</th>
+                                <th>Round</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $srNo = 1;
+
+                            while ($row = mysqli_fetch_assoc($result)):
+                                $rowClass = '';
+                                if ($row['interview_date'] == $today) {
+                                    $rowClass = 'today';
+                                } elseif ($row['interview_date'] == $tomorrow) {
+                                    $rowClass = 'tomorrow';
+                                }
+                            ?>
+                                <tr class="<?= $rowClass; ?>">
+
+                                    <td class="view-client-sr">
+                                        <?= $srNo++; ?>
+                                    </td>
+
+                                    <td class="view-client-name">
+                                        <a href="view-agreement-details.php?id=<?= $row['candidate_id']; ?>">
+                                            <?= htmlspecialchars($row['candidate_name']); ?>
+                                        </a>
+                                    </td>
+                                    <td><?= htmlspecialchars($row['company_name']); ?></td>
+                                    <td class="view-client-service">
+                                        <?= htmlspecialchars($row['position']); ?>
+                                    </td>
+                                    <td class="view-client-date-cell">
+                                        <?= htmlspecialchars($row['interview_date']); ?>
+                                    </td>
+                                    <td><?= htmlspecialchars($row['interview_time']); ?></td>
+                                    <td><?= htmlspecialchars($row['hr_name']); ?></td>
+                                    <td><?= htmlspecialchars($row['remark']); ?></td>
+                                    <td>Round <?= $row['interview_round']; ?></td>
+                                    <td class="view-client-action">
+
+                                        <a
+                                            href="update-interview.php?id=<?= $row['interview_id']; ?>"
+                                            class="table-record-action-btn">
+                                            <i class="fa fa-edit"></i>
+                                            Update
+                                        </a>
+
+                                    </td>
+                                </tr>
+                            <?php endwhile; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
     </section>
-</section>
+    </section>
 
-<script>
-function toggleActions(button) {
-    const container = button.nextElementSibling;
+    <script>
+        function toggleActions(button) {
+            const container = button.nextElementSibling;
 
-    if (container.classList.contains("show")) {
-        container.classList.remove("show");
-        button.innerHTML = 'Action <span class="view-client-action-arrow">▼</span>';
-        button.classList.remove("active");
-    } else {
-        container.classList.add("show");
-        button.innerHTML = 'Close <span class="view-client-action-arrow">▲</span>';
-        button.classList.add("active");
-    }
-}
-</script>
+            if (container.classList.contains("show")) {
+                container.classList.remove("show");
+                button.innerHTML = 'Action <span class="view-client-action-arrow">▼</span>';
+                button.classList.remove("active");
+            } else {
+                container.classList.add("show");
+                button.innerHTML = 'Close <span class="view-client-action-arrow">▲</span>';
+                button.classList.add("active");
+            }
+        }
+    </script>
 
-<!-- Footer scripts -->
-<script src="js/bootstrap.js"></script>
-<script src="js/jquery.dcjqaccordion.2.7.js"></script>
-<script src="js/scripts.js"></script>
-<script src="js/jquery.slimscroll.js"></script>
-<script src="js/jquery.nicescroll.js"></script>
-<script src="js/jquery.scrollTo.js"></script>
+    <!-- Footer scripts -->
+    <script src="js/bootstrap.js"></script>
+    <script src="js/jquery.dcjqaccordion.2.7.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="js/jquery.slimscroll.js"></script>
+    <script src="js/jquery.nicescroll.js"></script>
+    <script src="js/jquery.scrollTo.js"></script>
 
 </body>
+
 </html>
 
 <?php

@@ -39,24 +39,24 @@ $total_records = mysqli_num_rows($result);
 
 ?>
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-    <section class="wrapper">
+    <section class="out-wrapper">
 
-        <div class="view-clients-page">
+        <div class="cons-view-data-page">
 
 
             <!-- =================================================
                  PAGE HEADER
             ================================================== -->
 
-            <div class="view-clients-header">
+            <div class="cons-view-data-page-header">
 
-                <div class="view-clients-title-wrap">
+                <div class="cons-view-title-wrap">
 
-                    <h1 class="view-clients-title">
+                    <h1 class="cons-table-title">
 
-                        <span class="view-clients-title-icon">
+                        <span class="cons-table-title-icon">
                             👨‍💼
                         </span>
 
@@ -64,7 +64,7 @@ $total_records = mysqli_num_rows($result);
 
                     </h1>
 
-                    <p class="view-clients-subtitle">
+                    <p class="cons-table-subtitle">
                         View and manage all candidate records
                     </p>
 
@@ -73,7 +73,7 @@ $total_records = mysqli_num_rows($result);
 
                 <!-- RECORD COUNT -->
 
-                <span class="view-clients-count">
+                <span class="cons-record-count">
 
                     <?= $total_records; ?>
 
@@ -91,128 +91,123 @@ $total_records = mysqli_num_rows($result);
                  CARD
             ================================================== -->
 
-            <div class="view-clients-card">
-
+            <div class="cons-table-card">
 
                 <!-- =================================================
                      SEARCH + ACTION BUTTONS
                 ================================================== -->
 
-                <div class="view-clients-filter">
+                <div class="table-data-filter-section">
 
 
                     <!-- SEARCH -->
 
-                    <div class="view-client-search-wrap">
+                    <div class="view-record-search-wrap">
 
-                        <span class="view-client-search-icon">
+                        <span class="view-records-search-icon">
                             🔍
                         </span>
 
                         <input
                             type="text"
                             id="txt_searchall"
-                            class="view-client-search"
+                            class="table-record-search"
                             placeholder="Search name, mobile, email, skills..."
-                            autocomplete="off"
-                        >
+                            autocomplete="off">
 
                     </div>
 
 
 
-                   <!-- ACTION BUTTONS -->
+                    <!-- ACTION BUTTONS -->
 
-<style>
-    .view-client-buttons {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-left: 350px;
-        margin-top: -50px;
-    }
+                    <style>
+                        .view-client-buttons {
+                            display: flex;
+                            gap: 8px;
+                            flex-wrap: wrap;
+                            /* margin-left: 350px; */
+                            margin-top: -15px;
+                        }
 
-    .view-client-buttons a {
-        flex: 1 1 auto;
-        text-align: center;
-        white-space: nowrap;
-    }
+                        .view-client-buttons a {
+                            flex: 1 1 auto;
+                            text-align: center;
+                            white-space: nowrap;
+                        }
 
-    /* Tablet */
-    @media (max-width: 992px) {
-        .view-client-buttons {
-            margin-left: 100px;
-            margin-top: 10px;
-        }
-    }
+                        /* Tablet */
+                        @media (max-width: 992px) {
+                            .view-client-buttons {
+                                margin-left: 100px;
+                                margin-top: 10px;
+                            }
+                        }
 
-    /* Mobile */
-    @media (max-width: 576px) {
-        .view-client-buttons {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            margin-left: 0;
-            margin-top: 15px;
-            width: 100%;
-            gap: 5px;
-        }
+                        /* Mobile */
+                        @media (max-width: 576px) {
+                            .view-client-buttons {
+                                display: flex;
+                                flex-direction: row;
+                                flex-wrap: wrap;
+                                margin-left: 0;
+                                margin-top: 15px;
+                                width: 100%;
+                                gap: 5px;
+                            }
 
-        .view-client-buttons a {
-            flex: 1 1 30%;
-            min-width: 0;
-            padding: 8px 5px !important;
-            font-size: 12px;
-            white-space: normal;
-        }
-    }
-</style>
+                            .view-client-buttons a {
+                                flex: 1 1 30%;
+                                min-width: 0;
+                                padding: 8px 5px !important;
+                                font-size: 12px;
+                                white-space: normal;
+                            }
+                        }
+                    </style>
 
-<div class="view-client-buttons">
+                    <div class="view-client-buttons">
 
-    <a
-        href="view-blacklisted-candidate.php"
-        class="btn btn1"
-        style="
-            background-color:#e95353;
+                        <a
+                            href="view-blacklisted-candidate.php"
+                            class="btn btn1"
+                            style="
+            background-color:#cc0000;
             color:white;
             padding:10px 15px;
             text-decoration:none;
             border-radius:5px;
-        "
-    >
-        Blacklisted Candidate
-    </a>
+        ">
+                            Blacklisted Candidate
+                        </a>
 
-    <a
-        href="view-agreement-student.php"
-        class="btn btn2"
-        style="
+                        <a
+                            href="view-agreement-student.php"
+                            class="btn btn2"
+                            style="
             background-color:green;
             color:white;
             padding:10px 15px;
             text-decoration:none;
             border-radius:5px;
-        "
-    >
-        PCA Candidate
-    </a>
+        ">
+                            PCA Candidate
+                        </a>
 
-    <a
-        href="not-interested-candidate.php"
-        class="btn btn3"
-        style="
-            background-color:orange;
+                        <a
+                            href="not-interested-candidate.php"
+                            class="btn btn3"
+                            style="
+            background-color:#9900cc;
             color:white;
             padding:10px 15px;
             text-decoration:none;
             border-radius:5px;
-        "
-    >
-        Non-PCA Candidate
-    </a>
+        ">
+                            Non-PCA Candidate
+                        </a>
 
-</div>
+                    </div>
 
 
                 </div>
@@ -223,236 +218,216 @@ $total_records = mysqli_num_rows($result);
                 ================================================== -->
 
                 <div
-                    class="view-clients-table-wrapper"
-                    id="scrollable-content"
-                >
+                    class="cons-table-wrapper"
+                    id="scrollable-content">
 
                     <table
-                        class="view-clients-table"
-                        id="candidatesTable"
-                    >
+                        class="cons-actual-table"
+                        id="candidatesTable">
 
                         <thead>
-
                             <tr>
-
                                 <th>#</th>
-
                                 <th>Name</th>
-
                                 <th>Mobile No.</th>
-
                                 <th>Email</th>
-
                                 <th>Experience</th>
-
                                 <th>Skills</th>
-
                                 <th>Status</th>
-
                                 <th>Action</th>
-
                             </tr>
-
                         </thead>
-
 
                         <tbody>
 
-                        <?php
+                            <?php
 
-                        if ($total_records > 0) {
+                            if ($total_records > 0) {
 
-                            $sr = 1;
+                                $sr = 1;
 
-                            while (
-                                $row =
-                                mysqli_fetch_assoc($result)
-                            ) {
+                                while (
+                                    $row =
+                                    mysqli_fetch_assoc($result)
+                                ) {
+
+                            ?>
+
+                                    <tr>
+
+                                        <!-- SR NO -->
+
+                                        <td class="view-client-sr">
+
+                                            <?= $sr++; ?>
+
+                                        </td>
+
+
+                                        <!-- NAME -->
+
+                                        <td class="view-client-name">
+
+                                            <?= htmlspecialchars(
+                                                $row['name'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- MOBILE -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['phone'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- EMAIL -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['email'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- EXPERIENCE -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['experience'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- SKILLS -->
+
+                                        <td>
+
+                                            <?= htmlspecialchars(
+                                                $row['skills'] ?? '',
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>
+
+                                        </td>
+
+
+                                        <!-- STATUS -->
+
+                                        <td>
+
+                                            <?php
+
+                                            if (
+                                                $row['status']
+                                                === 'Blacklisted'
+                                            ) {
+
+                                            ?>
+
+                                                <span
+                                                    style="
+                                                    color:red;
+                                                    font-weight:bold;
+                                                ">
+                                                    Blacklisted
+                                                </span>
+
+                                            <?php
+
+                                            } elseif (
+                                                $row['status']
+                                                === 'Agreed'
+                                            ) {
+
+                                            ?>
+
+                                                <span
+                                                    style="
+                                                    color:blue;
+                                                    font-weight:bold;
+                                                ">
+                                                    Agreed
+                                                </span>
+
+                                            <?php
+
+                                            } else {
+
+                                            ?>
+
+                                                <span
+                                                    style="
+                                                    color:green;
+                                                    font-weight:bold;
+                                                ">
+                                                    Not Agreed
+                                                </span>
+
+                                            <?php
+
+                                            }
+
+                                            ?>
+
+                                        </td>
+
+
+                                        <!-- ACTION -->
+
+                                        <td>
+
+                                            <a
+                                                href="view-agreement-details.php?id=<?= (int)$row['Id']; ?>"
+                                                class="table-record-action-btn">
+                                                View
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                <?php
+
+                                }
+                            } else {
 
                                 ?>
 
                                 <tr>
 
-                                    <!-- SR NO -->
+                                    <td
+                                        colspan="8"
+                                        class="view-client-no-data">
 
-                                    <td class="view-client-sr">
-
-                                        <?= $sr++; ?>
-
-                                    </td>
-
-
-                                    <!-- NAME -->
-
-                                    <td class="view-client-name">
-
-                                        <?= htmlspecialchars(
-                                            $row['name'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- MOBILE -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['phone'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- EMAIL -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['email'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- EXPERIENCE -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['experience'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- SKILLS -->
-
-                                    <td>
-
-                                        <?= htmlspecialchars(
-                                            $row['skills'] ?? '',
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </td>
-
-
-                                    <!-- STATUS -->
-
-                                    <td>
-
-                                        <?php
-
-                                        if (
-                                            $row['status']
-                                            === 'Blacklisted'
-                                        ) {
-
-                                            ?>
-
-                                            <span
-                                                style="
-                                                    color:red;
-                                                    font-weight:bold;
-                                                "
-                                            >
-                                                Blacklisted
-                                            </span>
-
-                                            <?php
-
-                                        } elseif (
-                                            $row['status']
-                                            === 'Agreed'
-                                        ) {
-
-                                            ?>
-
-                                            <span
-                                                style="
-                                                    color:blue;
-                                                    font-weight:bold;
-                                                "
-                                            >
-                                                Agreed
-                                            </span>
-
-                                            <?php
-
-                                        } else {
-
-                                            ?>
-
-                                            <span
-                                                style="
-                                                    color:green;
-                                                    font-weight:bold;
-                                                "
-                                            >
-                                                Not Agreed
-                                            </span>
-
-                                            <?php
-
-                                        }
-
-                                        ?>
-
-                                    </td>
-
-
-                                    <!-- ACTION -->
-
-                                    <td>
-
-                                        <a
-                                            href="view-agreement-details.php?id=<?= (int)$row['Id']; ?>"
-                                            class="view-client-view-btn"
-                                        >
-                                            View
-                                        </a>
+                                        No agreements found.
 
                                     </td>
 
                                 </tr>
 
-                                <?php
+                            <?php
 
                             }
 
-                        } else {
-
                             ?>
-
-                            <tr>
-
-                                <td
-                                    colspan="8"
-                                    class="view-client-no-data"
-                                >
-
-                                    No agreements found.
-
-                                </td>
-
-                            </tr>
-
-                            <?php
-
-                        }
-
-                        ?>
 
                         </tbody>
 
@@ -467,13 +442,11 @@ $total_records = mysqli_num_rows($result);
 
                 <div
                     class="view-client-bottom-scroll"
-                    id="viewClientBottomScroll"
-                >
+                    id="viewClientBottomScroll">
 
                     <div
                         class="view-client-bottom-scroll-inner"
-                        id="viewClientBottomScrollInner"
-                    ></div>
+                        id="viewClientBottomScrollInner"></div>
 
                 </div>
 
@@ -492,164 +465,162 @@ $total_records = mysqli_num_rows($result);
 ========================================================= -->
 
 <script>
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
+            const searchInput =
+                document.getElementById(
+                    "txt_searchall"
+                );
 
-        const searchInput =
-            document.getElementById(
-                "txt_searchall"
-            );
+            const table =
+                document.getElementById(
+                    "candidatesTable"
+                );
 
-        const table =
-            document.getElementById(
-                "candidatesTable"
-            );
-
-        if (
-            !searchInput ||
-            !table
-        ) {
-            return;
-        }
-
-
-        const tbody =
-            table.querySelector("tbody");
+            if (
+                !searchInput ||
+                !table
+            ) {
+                return;
+            }
 
 
-        function filterRows() {
+            const tbody =
+                table.querySelector("tbody");
 
-            const filter =
-                searchInput.value
+
+            function filterRows() {
+
+                const filter =
+                    searchInput.value
                     .toLowerCase()
                     .trim();
 
-            const rows =
-                tbody.querySelectorAll("tr");
+                const rows =
+                    tbody.querySelectorAll("tr");
 
 
-            rows.forEach(
-                function (row) {
+                rows.forEach(
+                    function(row) {
 
-                    const noData =
-                        row.querySelector(
-                            ".view-client-no-data"
-                        );
+                        const noData =
+                            row.querySelector(
+                                ".view-client-no-data"
+                            );
 
-                    if (noData) {
-                        return;
-                    }
+                        if (noData) {
+                            return;
+                        }
 
 
-                    const rowText =
-                        row.innerText
+                        const rowText =
+                            row.innerText
                             .toLowerCase();
 
 
-                    if (
-                        filter === "" ||
-                        rowText.includes(filter)
-                    ) {
+                        if (
+                            filter === "" ||
+                            rowText.includes(filter)
+                        ) {
 
-                        row.style.display = "";
+                            row.style.display = "";
 
-                    } else {
+                        } else {
 
-                        row.style.display = "none";
+                            row.style.display = "none";
+
+                        }
 
                     }
+                );
+
+            }
+
+
+            searchInput.addEventListener(
+                "input",
+                filterRows
+            );
+
+        }
+    );
+
+
+    /* =========================================================
+       BOTTOM SCROLLBAR SYNC
+    ========================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            const bottomScroll =
+                document.getElementById(
+                    "viewClientBottomScroll"
+                );
+
+            const bottomInner =
+                document.getElementById(
+                    "viewClientBottomScrollInner"
+                );
+
+            const tableWrapper =
+                document.querySelector(
+                    ".view-clients-table-wrapper"
+                );
+
+
+            if (
+                !bottomScroll ||
+                !bottomInner ||
+                !tableWrapper
+            ) {
+                return;
+            }
+
+
+            function updateScrollWidth() {
+
+                bottomInner.style.width =
+                    tableWrapper.scrollWidth + "px";
+
+            }
+
+
+            updateScrollWidth();
+
+
+            window.addEventListener(
+                "resize",
+                updateScrollWidth
+            );
+
+
+            bottomScroll.addEventListener(
+                "scroll",
+                function() {
+
+                    tableWrapper.scrollLeft =
+                        bottomScroll.scrollLeft;
+
+                }
+            );
+
+
+            tableWrapper.addEventListener(
+                "scroll",
+                function() {
+
+                    bottomScroll.scrollLeft =
+                        tableWrapper.scrollLeft;
 
                 }
             );
 
         }
-
-
-        searchInput.addEventListener(
-            "input",
-            filterRows
-        );
-
-    }
-);
-
-
-/* =========================================================
-   BOTTOM SCROLLBAR SYNC
-========================================================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-
-        const bottomScroll =
-            document.getElementById(
-                "viewClientBottomScroll"
-            );
-
-        const bottomInner =
-            document.getElementById(
-                "viewClientBottomScrollInner"
-            );
-
-        const tableWrapper =
-            document.querySelector(
-                ".view-clients-table-wrapper"
-            );
-
-
-        if (
-            !bottomScroll ||
-            !bottomInner ||
-            !tableWrapper
-        ) {
-            return;
-        }
-
-
-        function updateScrollWidth() {
-
-            bottomInner.style.width =
-                tableWrapper.scrollWidth + "px";
-
-        }
-
-
-        updateScrollWidth();
-
-
-        window.addEventListener(
-            "resize",
-            updateScrollWidth
-        );
-
-
-        bottomScroll.addEventListener(
-            "scroll",
-            function () {
-
-                tableWrapper.scrollLeft =
-                    bottomScroll.scrollLeft;
-
-            }
-        );
-
-
-        tableWrapper.addEventListener(
-            "scroll",
-            function () {
-
-                bottomScroll.scrollLeft =
-                    tableWrapper.scrollLeft;
-
-            }
-        );
-
-    }
-);
-
+    );
 </script>
 
 
@@ -662,9 +633,9 @@ document.addEventListener(
 <script src="js/search.js"></script>
 
 </body>
+
 </html>
 
 <?php
 mysqli_close($conn);
 ?>
-

@@ -80,19 +80,19 @@ mysqli_close($conn);
 
 <?php if (isset($status) && $status == 'Rescheduled'): ?>
 
-<section id="main-content">
-    <section class="wrapper">
+<section id="main-consultancy-content">
+    <section class="out-wrapper">
 
-        <div class="reg-w3">
+        <div class="inner-wrapper">
 
-            <div class="refollowup-card">
+            <div class="universal-form">
 
                 <!-- HEADER -->
-                <div class="refollowup-header">
+                <div class="con-form-header">
 
-                    <div class="refollowup-title">
+                    <div class="form-title">
 
-                        <span class="phone-icon">📞</span>
+                        <span class="con-form-header-icon">📞</span>
 
                         <div>
                             <h2>Reschedule Interview</h2>
@@ -105,12 +105,12 @@ mysqli_close($conn);
 
 
                 <!-- FORM -->
-                <form action="" method="post" class="refollowup-form">
+                <form action="" method="post" class="con-actual-form">
 
                     <!-- ROW 1 -->
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
                             <label for="company_name">
                                 Company Name
                             </label>
@@ -125,7 +125,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
                             <label for="position">
                                 Position
                             </label>
@@ -143,9 +143,9 @@ mysqli_close($conn);
 
 
                     <!-- ROW 2 -->
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
                             <label for="interview_round">
                                 Interview Round
                             </label>
@@ -163,7 +163,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
                             <label for="interview_date">
                                 Interview Date
                             </label>
@@ -180,9 +180,9 @@ mysqli_close($conn);
 
 
                     <!-- ROW 3 -->
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
                             <label for="interview_time">
                                 Interview Time
                             </label>
@@ -196,7 +196,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
                             <label for="hr_name">
                                 Managed By
                             </label>
@@ -214,9 +214,9 @@ mysqli_close($conn);
 
 
                     <!-- ROW 4 -->
-                    <div class="form-row">
+                   
 
-                        <div class="form-group full-width">
+                        <div class="con-actual-form-group">
 
                             <label for="remark">
                                 Remark
@@ -232,25 +232,25 @@ mysqli_close($conn);
 
                         </div>
 
-                    </div>
+                  
 
 
                     <!-- SUBMIT -->
-                    <div class="form-row">
+                    
 
-                        <div class="form-group full-width">
+                       
 
                             <button 
                                 type="submit" 
                                 name="submit" 
-                                class="submit-btn"
+                                class="form-submit-btn"
                             >
                                 📅 Reschedule Interview
                             </button>
 
-                        </div>
+                        
 
-                    </div>
+                    
 
                 </form>
 

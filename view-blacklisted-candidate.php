@@ -41,24 +41,24 @@ $total_records = mysqli_num_rows($result);
 
 ?>
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-    <section class="wrapper">
+    <section class="out-wrapper">
 
-        <div class="view-clients-page">
+        <div class="cons-view-data-page">
 
 
             <!-- =================================================
                  PAGE HEADER
             ================================================== -->
 
-            <div class="view-clients-header">
+            <div class="cons-view-data-page-header">
 
-                <div class="view-clients-title-wrap">
+                <div class="cons-view-title-wrap">
 
-                    <h1 class="view-clients-title">
+                    <h1 class="cons-table-title">
 
-                        <span class="view-clients-title-icon">
+                        <span class="cons-table-title-icon">
                             🚫
                         </span>
 
@@ -66,7 +66,7 @@ $total_records = mysqli_num_rows($result);
 
                     </h1>
 
-                    <p class="view-clients-subtitle">
+                    <p class="cons-table-subtitle">
                         View all blacklisted candidate records
                     </p>
 
@@ -75,7 +75,7 @@ $total_records = mysqli_num_rows($result);
 
                 <!-- RECORD COUNT -->
 
-                <span class="view-clients-count">
+                <span class="cons-record-count">
 
                     <?= $total_records; ?>
 
@@ -93,28 +93,28 @@ $total_records = mysqli_num_rows($result);
                  CARD
             ================================================== -->
 
-            <div class="view-clients-card">
+            <div class="cons-table-card">
 
 
                 <!-- =================================================
                      SEARCH + ACTION BUTTONS
                 ================================================== -->
 
-                <div class="view-clients-filter">
+                <div class="table-data-filter-section">
 
 
                     <!-- SEARCH -->
 
-                    <div class="view-client-search-wrap">
+                    <div class="view-record-search-wrap">
 
-                        <span class="view-client-search-icon">
+                        <span class="view-records-search-icon">
                             🔍
                         </span>
 
                         <input
                             type="text"
                             id="txt_searchall"
-                            class="view-client-search"
+                            class="table-record-search"
                             placeholder="Search name, mobile, email, skills..."
                             autocomplete="off"
                         >
@@ -132,37 +132,27 @@ $total_records = mysqli_num_rows($result);
                 ================================================== -->
 
                 <div
-                    class="view-clients-table-wrapper"
+                    class="cons-table-wrapper"
                     id="scrollable-content"
                 >
 
                     <table
-                        class="view-clients-table"
+                        class="cons-actual-table"
                         id="blacklistedTable"
                     >
 
                         <thead>
 
                             <tr>
-
                                 <th>Sr. No</th>
-
                                 <th style="min-width: 150px">Name</th>
-
                                 <th>Phone</th>
-
                                 <th  style="min-width: 150px">Email</th>
-
                                 <th>Experience</th>
-
                                 <th>Skills</th>
-
                                 <th>Agreement Date</th>
-
                                 <th>Status</th>
-
                                 <th>Action</th>
-
                             </tr>
 
                         </thead>
@@ -298,7 +288,7 @@ $total_records = mysqli_num_rows($result);
 
                                         <a
                                             href="view-agreement-details.php?id=<?= (int)$row['Id']; ?>"
-                                            class="view-client-view-btn"
+                                            class="table-record-action-btn"
                                         >
                                             View
                                         </a>

@@ -538,7 +538,7 @@ include 'header.php';
 ?>
 
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
 
 <div class="next-round-page">
@@ -1402,7 +1402,7 @@ include 'header.php';
     max-width: calc(100% - 30px);
     margin: 30px auto;
     background: #fff;
-    border: 5px solid #3376e4;
+    border: 3px solid #7B2CBF;
     border-radius: 14px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
     overflow: hidden;
@@ -1422,7 +1422,11 @@ include 'header.php';
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #1557d6, #6366f1);
+    background: linear-gradient(
+        110deg,
+        #7b2cbf 48%,
+        #5a189a 100%
+    );
     color: #fff;
     text-align: center;
     box-sizing: border-box;
@@ -1472,9 +1476,9 @@ include 'header.php';
     flex-direction: column;
     gap: 10px;
     padding: 12px;
-    margin: 0 0 20px;
+    margin: 5px 5px 20px;
     background: #f8fafc;
-    border: 2px solid #3376e4;
+    border: 3px solid #7B2CBF;
     border-radius: 10px;
     box-sizing: border-box;
 }
@@ -1498,7 +1502,11 @@ include 'header.php';
     padding: 0 11px;
     border: 1px solid #c7d2fe;
     border-radius: 6px;
-    background: #6366f1;
+    background: linear-gradient(
+        110deg,
+        #7b2cbf 48%,
+        #5a189a 100%
+    );
     color: #fff;
     font-family: Arial, sans-serif;
     font-size: 11px;
@@ -1515,7 +1523,11 @@ include 'header.php';
 }
 
 .round-small-btn:hover {
-    background: #4f46e5;
+    background: linear-gradient(
+        110deg,
+        #6f28ae 48%,
+        #49157d 100%
+    );
     transform: translateY(-1px);
 }
 
@@ -1554,9 +1566,9 @@ include 'header.php';
 }
 
 .next-round-page .round-info:hover {
-    border-color: #c7d2fe;
+    border-color: #dbb1fc;
     box-shadow:
-        0 3px 10px rgba(99, 102, 241, .08);
+        0 3px 10px rgba(210, 99, 241, 0.08);
 }
 
 .next-round-page .round-info > span {
@@ -1581,13 +1593,13 @@ include 'header.php';
 
 
 .next-round-page .next-round-info {
-    background: #fff7ed;
-    border-color: #fdba74;
+    background: #f7edff;
+    border-color: #7b2cbf;
 }
 
 .next-round-page .next-round-info > span,
 .next-round-page .next-round-info > strong {
-    color: #ea580c;
+    color: #5a189a;
 }
 
 
@@ -1702,7 +1714,11 @@ include 'header.php';
     padding: 0 20px;
     border: none;
     border-radius: 7px;
-    background: #f59e0b;
+    background: linear-gradient(
+        110deg,
+        #7b2cbf 48%,
+        #5a189a 100%
+    );
     color: #fff !important;
     font-family: Arial, sans-serif;
     font-size: 13px;
@@ -1718,7 +1734,11 @@ include 'header.php';
 }
 
 .next-round-page .refollowup-search-btn:hover {
-    background: #d97706;
+    background: linear-gradient(
+        110deg,
+        #7128b0 48%,
+        #501689 100%
+    );
     transform: translateY(-1px);
 }
 
@@ -1807,11 +1827,11 @@ include 'header.php';
 /* RESCHEDULE */
 
 .schedule-dropdown-item.reschedule-option {
-    color: #d97706;
+    color: #7706d9;
 }
 
 .schedule-dropdown-item.reschedule-option:hover {
-    background: #fff7ed;
+    background: #fcedff;
 }
 
 
