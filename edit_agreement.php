@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'status'
     ];
 
-     $updates = [];
+    $updates = [];
 
     $decimalFields = [
         'ten_th_percentage',
@@ -98,10 +98,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 (float)$percentage < 0 ||
                 (float)$percentage > 100
             ) {
-                die(
-                    "Invalid percentage for " .
-                    htmlspecialchars($field, ENT_QUOTES, 'UTF-8')
-                );
+                die("Invalid percentage for " .
+                    htmlspecialchars($field, ENT_QUOTES, 'UTF-8'));
             }
         }
     }
@@ -121,7 +119,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $value = mysqli_real_escape_string($conn, $value);
                 $updates[] = "agreement_date = '$value'";
-
             } else {
 
                 $updates[] = "agreement_date = NULL";
@@ -141,7 +138,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Blank percentage will be stored as SQL NULL
                 $updates[] = "$field = NULL";
-
             } else {
 
                 // Save a valid numeric percentage
@@ -175,448 +171,450 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $update_sql = "UPDATE tbl_agreement SET "
-                . implode(', ', $updates)
-                . " WHERE Id = $id";
+        . implode(', ', $updates)
+        . " WHERE Id = $id";
 
     if (mysqli_query($conn, $update_sql)) {
 
         header("Location: view-agreement-student.php");
         exit();
-
     } else {
 
         echo "Update failed: " .
-             htmlspecialchars(mysqli_error($conn), ENT_QUOTES, 'UTF-8');
+            htmlspecialchars(mysqli_error($conn), ENT_QUOTES, 'UTF-8');
     }
 }
 ?>
 
 <body>
 
-<section id="main-content">
-<section class="wrapper">
+    <section id="main-consultancy-content">
+        <section class="out-wrapper">
 
-<div class="reg-w3">
+            <div class="inner-wrapper">
 
-    <div class="refollowup-card">
+                <div class="universal-form">
 
-        <!-- Header -->
-        <div class="refollowup-header">
+                    <!-- Header -->
+                    <div class="con-form-header">
 
-            <div class="refollowup-title">
+                        <div class="form-title">
 
-                <span class="phone-icon">✏️</span>
+                            <span class="con-form-header-icon">✏️</span>
 
-                <div>
-                    <h2>Edit Student Agreement</h2>
-                    <p>Update student agreement details</p>
+                            <div>
+                                <h2>Edit Student Agreement</h2>
+                                <p>Update student agreement details</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Form -->
+                    <form method="post" class="con-actual-form">
+
+                        <!-- Personal Information -->
+                        <h3>Personal Information</h3>
+
+                        <div class="con-actual-form-row">
+
+                            <div class="con-actual-form-group">
+                                <label>Name</label>
+
+                                <input type="text"
+                                    name="name"
+                                    value="<?= htmlspecialchars($data['name']) ?>"
+                                    required>
+                            </div>
+
+                            <div class="con-actual-form-group">
+                                <label>Email</label>
+
+                                <input type="email"
+                                    name="email"
+                                    value="<?= htmlspecialchars($data['email']) ?>"
+                                    required>
+                            </div>
+
+                            <div class="con-actual-form-group">
+                                <label>Phone</label>
+
+                                <input type="text"
+                                    name="phone"
+                                    value="<?= htmlspecialchars($data['phone']) ?>"
+                                    required>
+                            </div>
+
+                            <div class="con-actual-form-group">
+                                <label>Date of Birth</label>
+
+                                <input type="date"
+                                    name="dob"
+                                    value="<?= htmlspecialchars($data['dob']) ?>">
+                            </div>
+
+                            <div class="con-actual-form-group">
+                                <label>Agreement Date</label>
+
+                                <input type="date"
+                                    name="agreement_date"
+                                    id="agreement_date"
+                                    value="<?= htmlspecialchars($data['agreement_date'] ?? '') ?>"
+                                    <?= ($data['status'] ?? '') !== 'Agreed' ? 'disabled' : '' ?>>
+                            </div>
+
+                            <div class="con-actual-form-group">
+                                <label>Gender</label>
+
+                                <select name="gender">
+
+                                    <option value="Male"
+                                        <?= $data['gender'] === 'Male' ? 'selected' : '' ?>>
+                                        Male
+                                    </option>
+
+                                    <option value="Female"
+                                        <?= $data['gender'] === 'Female' ? 'selected' : '' ?>>
+                                        Female
+                                    </option>
+
+                                    <option value="Other"
+                                        <?= $data['gender'] === 'Other' ? 'selected' : '' ?>>
+                                        Other
+                                    </option>
+
+                                </select>
+                            </div>
+
+                        </div>
+
+
+                        <!-- 10th Details -->
+                        <h3>10th Details</h3>
+
+                        <div class="con-actual-form-row">
+
+                            <div class="con-actual-form-group">
+
+                                <label>Board</label>
+
+                                <input type="text"
+                                    name="ten_th"
+                                    value="<?= htmlspecialchars($data['ten_th']) ?>">
+                            </div>
+
+                            <div class="con-actual-form-group">
+
+                                <label>Percentage</label>
+
+                                <input type="number"
+                                    step="0.01"
+                                    name="ten_th_percentage"
+                                    value="<?= htmlspecialchars($data['ten_th_percentage']) ?>">
+                            </div>
+                        </div>
+
+                        <div class="con-actual-form-group">
+
+                            <label>Year of Passing</label>
+
+                            <input type="text"
+                                name="ten_th_year_of_passing"
+                                value="<?= htmlspecialchars($data['ten_th_year_of_passing']) ?>">
+                        </div>
+
+
+
+
+                        <!-- 12th Details -->
+                        <h3>12th Details</h3>
+
+                        <div class="con-actual-form-row">
+
+                            <div class="con-actual-form-group">
+
+                                <label>Board</label>
+
+                                <input type="text"
+                                    name="twelve_th"
+                                    value="<?= htmlspecialchars($data['twelve_th']) ?>">
+                            </div>
+
+                            <div class="con-actual-form-group">
+
+                                <label>Percentage</label>
+
+                                <input type="number"
+                                    step="0.01"
+                                    name="twelve_th_percentage"
+                                    value="<?= htmlspecialchars($data['twelve_th_percentage']) ?>">
+                            </div>
+
+                            <div class="con-actual-form-group">
+
+                                <label>Year of Passing</label>
+
+                                <input type="text"
+                                    name="twelve_th_year_of_passing"
+                                    value="<?= htmlspecialchars($data['twelve_th_year_of_passing']) ?>">
+                            </div>
+                        </div>
+
+
+
+                        <!-- Graduation -->
+                        <h3>Graduation</h3>
+
+                        <div class="con-actual-form-row">
+
+                            <div class="con-actual-form-group">
+
+                                <label>Degree</label>
+
+                                <input type="text"
+                                    name="graduation"
+                                    value="<?= htmlspecialchars($data['graduation']) ?>">
+                            </div>
+
+                            <div class="con-actual-form-group">
+
+                                <label>Percentage</label>
+
+                                <input type="number"
+                                    step="0.01"
+                                    name="graduation_percentage"
+                                    value="<?= htmlspecialchars($data['graduation_percentage']) ?>">
+                            </div>
+                        </div>
+
+
+                        <div class="con-actual-form-group">
+
+                            <label>Year of Passing</label>
+
+                            <input type="text"
+                                name="graduation_year_of_passing"
+                                value="<?= htmlspecialchars($data['graduation_year_of_passing']) ?>">
+                        </div>
+
+
+
+
+                        <!-- Post Graduation -->
+                        <h3>Post Graduation</h3>
+
+                        <div class="con-actual-form-row">
+
+                            <div class="con-actual-form-group">
+
+                                <label>Degree</label>
+
+                                <input type="text"
+                                    name="post_graduation"
+                                    value="<?= htmlspecialchars($data['post_graduation']) ?>">
+                            </div>
+
+
+                            <div class="con-actual-form-group">
+
+                                <label>Percentage</label>
+
+                                <input type="number"
+                                    step="0.01"
+                                    name="post_graduation_percentage"
+                                    value="<?= htmlspecialchars($data['post_graduation_percentage']) ?>">
+                            </div>
+                        </div>
+
+
+                        <div class="con-actual-form-group">
+
+                            <label>Year of Passing</label>
+
+                            <input type="text"
+                                name="post_graduation_year_of_passing"
+                                value="<?= htmlspecialchars($data['post_graduation_year_of_passing']) ?>">
+                        </div>
+
+
+
+
+                        <!-- Experience & Skills -->
+                        <h3>Experience & Skills</h3>
+
+                        <div class="con-actual-form-group">
+
+                            <label>Experience</label>
+
+                            <input type="text"
+                                name="experience"
+                                value="<?= htmlspecialchars($data['experience']) ?>">
+                        </div>
+
+                        <div class="con-actual-form-group">
+
+                            <label>Experience Description</label>
+
+                            <textarea name="experience_description"
+                                rows="1"><?= htmlspecialchars($data['experience_description']) ?></textarea>
+                        </div>
+
+                        <div class="con-actual-form-group">
+
+                            <label>Skills</label>
+
+                            <textarea name="skills"
+                                rows="3"><?= htmlspecialchars($data['skills']) ?></textarea>
+                        </div>
+
+
+
+
+                        <!-- Address & Other Details -->
+                        <h3>Address & Other Details</h3>
+
+                        <div class="con-actual-form-row">
+
+                            <div class="con-actual-form-group">
+
+                                <label>Address</label>
+
+                                <textarea name="address"
+                                    rows="2"><?= htmlspecialchars($data['address']) ?></textarea>
+                            </div>
+
+                            <div class="con-actual-form-group">
+
+                                <label>Shipping Address</label>
+
+                                <input type="text"
+                                    name="shipping_address"
+                                    value="<?= htmlspecialchars($data['shipping_address']) ?>">
+                            </div>
+
+                            <div class="con-actual-form-group">
+
+                                <label>GST Number</label>
+
+                                <input type="text"
+                                    name="gst_number"
+                                    value="<?= htmlspecialchars($data['gst_number']) ?>">
+                            </div>
+
+                            <div class="con-actual-form-group">
+
+                                <label>Agreement Status</label>
+
+                                <select name="status" id="agreement_status">
+
+                                    <option value="Agreed"
+                                        <?= $data['status'] === 'Agreed' ? 'selected' : '' ?>>
+                                        Agreed
+                                    </option>
+
+                                    <option value="Not Agreed"
+                                        <?= $data['status'] === 'Not Agreed' ? 'selected' : '' ?>>
+                                        Not Agreed
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Submit -->
+                        <button name="submit"
+                            type="submit"
+                            class="form-submit-btn">
+
+                            <span>✏️</span>
+                            Update
+
+                        </button>
+
+                    </form>
+
                 </div>
 
             </div>
 
-        </div>
-
-        <!-- Form -->
-        <form method="post" class="refollowup-form">
-
-            <!-- Personal Information -->
-            <h3>Personal Information</h3>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label>Name</label>
-
-                    <input type="text"
-                           name="name"
-                           value="<?= htmlspecialchars($data['name']) ?>"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Email</label>
-
-                    <input type="email"
-                           name="email"
-                           value="<?= htmlspecialchars($data['email']) ?>"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Phone</label>
-
-                    <input type="text"
-                           name="phone"
-                           value="<?= htmlspecialchars($data['phone']) ?>"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Date of Birth</label>
-
-                    <input type="date"
-                           name="dob"
-                           value="<?= htmlspecialchars($data['dob']) ?>">
-                </div>
-
-                <div class="form-group">
-                    <label>Agreement Date</label>
-
-                    <input type="date"
-       name="agreement_date"
-       id="agreement_date"
-       value="<?= htmlspecialchars($data['agreement_date'] ?? '') ?>"
-       <?= ($data['status'] ?? '') !== 'Agreed' ? 'disabled' : '' ?>>
-                </div>
-
-                <div class="form-group">
-                    <label>Gender</label>
-
-                    <select name="gender">
-
-                        <option value="Male"
-                            <?= $data['gender'] === 'Male' ? 'selected' : '' ?>>
-                            Male
-                        </option>
-
-                        <option value="Female"
-                            <?= $data['gender'] === 'Female' ? 'selected' : '' ?>>
-                            Female
-                        </option>
-
-                        <option value="Other"
-                            <?= $data['gender'] === 'Other' ? 'selected' : '' ?>>
-                            Other
-                        </option>
-
-                    </select>
-                </div>
-
-            </div>
-
-
-            <!-- 10th Details -->
-            <h3>10th Details</h3>
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>Board</label>
-
-                    <input type="text"
-                           name="ten_th"
-                           value="<?= htmlspecialchars($data['ten_th']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Percentage</label>
-
-                    <input type="number"
-                           step="0.01"
-                           name="ten_th_percentage"
-                           value="<?= htmlspecialchars($data['ten_th_percentage']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Year of Passing</label>
-
-                    <input type="text"
-                           name="ten_th_year_of_passing"
-                           value="<?= htmlspecialchars($data['ten_th_year_of_passing']) ?>">
-                </div>
-
-            </div>
-
-
-            <!-- 12th Details -->
-            <h3>12th Details</h3>
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>Board</label>
-
-                    <input type="text"
-                           name="twelve_th"
-                           value="<?= htmlspecialchars($data['twelve_th']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Percentage</label>
-
-                    <input type="number"
-                           step="0.01"
-                           name="twelve_th_percentage"
-                           value="<?= htmlspecialchars($data['twelve_th_percentage']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Year of Passing</label>
-
-                    <input type="text"
-                           name="twelve_th_year_of_passing"
-                           value="<?= htmlspecialchars($data['twelve_th_year_of_passing']) ?>">
-                </div>
-
-            </div>
-
-
-            <!-- Graduation -->
-            <h3>Graduation</h3>
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>Degree</label>
-
-                    <input type="text"
-                           name="graduation"
-                           value="<?= htmlspecialchars($data['graduation']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Percentage</label>
-
-                    <input type="number"
-                           step="0.01"
-                           name="graduation_percentage"
-                           value="<?= htmlspecialchars($data['graduation_percentage']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Year of Passing</label>
-
-                    <input type="text"
-                           name="graduation_year_of_passing"
-                           value="<?= htmlspecialchars($data['graduation_year_of_passing']) ?>">
-                </div>
-
-            </div>
-
-
-            <!-- Post Graduation -->
-            <h3>Post Graduation</h3>
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>Degree</label>
-
-                    <input type="text"
-                           name="post_graduation"
-                           value="<?= htmlspecialchars($data['post_graduation']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Percentage</label>
-
-                    <input type="number"
-                           step="0.01"
-                           name="post_graduation_percentage"
-                           value="<?= htmlspecialchars($data['post_graduation_percentage']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Year of Passing</label>
-
-                    <input type="text"
-                           name="post_graduation_year_of_passing"
-                           value="<?= htmlspecialchars($data['post_graduation_year_of_passing']) ?>">
-                </div>
-
-            </div>
-
-
-            <!-- Experience & Skills -->
-            <h3>Experience & Skills</h3>
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>Experience</label>
-
-                    <input type="text"
-                           name="experience"
-                           value="<?= htmlspecialchars($data['experience']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Experience Description</label>
-
-                    <textarea name="experience_description"
-                              rows="1"><?= htmlspecialchars($data['experience_description']) ?></textarea>
-                </div>
-
-                <div class="form-group">
-
-                    <label>Skills</label>
-
-                    <textarea name="skills"
-                              rows="3"><?= htmlspecialchars($data['skills']) ?></textarea>
-                </div>
-
-            </div>
-
-
-            <!-- Address & Other Details -->
-            <h3>Address & Other Details</h3>
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>Address</label>
-
-                    <textarea name="address"
-                              rows="2"><?= htmlspecialchars($data['address']) ?></textarea>
-                </div>
-
-                <div class="form-group">
-
-                    <label>Shipping Address</label>
-
-                    <input type="text"
-                           name="shipping_address"
-                           value="<?= htmlspecialchars($data['shipping_address']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>GST Number</label>
-
-                    <input type="text"
-                           name="gst_number"
-                           value="<?= htmlspecialchars($data['gst_number']) ?>">
-                </div>
-
-                <div class="form-group">
-
-                    <label>Agreement Status</label>
-
-                    <select name="status" id="agreement_status">
-
-                        <option value="Agreed"
-                            <?= $data['status'] === 'Agreed' ? 'selected' : '' ?>>
-                            Agreed
-                        </option>
-
-                        <option value="Not Agreed"
-                            <?= $data['status'] === 'Not Agreed' ? 'selected' : '' ?>>
-                            Not Agreed
-                        </option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-
-            <!-- Submit -->
-            <button name="submit"
-                    type="submit"
-                    class="submit-btn">
-
-                <span>✏️</span>
-                Update
-
-            </button>
-
-        </form>
-
-    </div>
-
-</div>
-
-</section>
-</section>
-<!-- =========================================================
+        </section>
+    </section>
+    <!-- =========================================================
      AGREEMENT DATE JAVASCRIPT
 ========================================================= -->
 
-<script>
+    <script>
+        function toggleAgreementDate() {
 
-function toggleAgreementDate() {
+            const status =
+                document.getElementById(
+                    'agreement_status'
+                );
 
-    const status =
-        document.getElementById(
-            'agreement_status'
-        );
-
-    const agreementDate =
-        document.getElementById(
-            'agreement_date'
-        );
-
-
-    if (!status || !agreementDate) {
-        return;
-    }
+            const agreementDate =
+                document.getElementById(
+                    'agreement_date'
+                );
 
 
-    if (status.value === 'Agreed') {
-
-        agreementDate.disabled = false;
-        agreementDate.required = true;
-
-    } else {
-
-        agreementDate.value = '';
-        agreementDate.disabled = true;
-        agreementDate.required = false;
-    }
-}
+            if (!status || !agreementDate) {
+                return;
+            }
 
 
-document.addEventListener(
-    'DOMContentLoaded',
-    function () {
+            if (status.value === 'Agreed') {
 
-        const status =
-            document.getElementById(
-                'agreement_status'
-            );
+                agreementDate.disabled = false;
+                agreementDate.required = true;
 
+            } else {
 
-        if (status) {
-
-            status.addEventListener(
-                'change',
-                toggleAgreementDate
-            );
-
-            toggleAgreementDate();
+                agreementDate.value = '';
+                agreementDate.disabled = true;
+                agreementDate.required = false;
+            }
         }
 
-    }
-);
 
-</script>
+        document.addEventListener(
+            'DOMContentLoaded',
+            function() {
+
+                const status =
+                    document.getElementById(
+                        'agreement_status'
+                    );
 
 
-<script src="js/bootstrap.js"></script>
-<script src="js/jquery.dcjqaccordion.2.7.js"></script>
-<script src="js/scripts.js"></script>
-<script src="js/jquery.slimscroll.js"></script>
-<script src="js/jquery.nicescroll.js"></script>
-<script src="js/jquery.scrollTo.js"></script>
-<script src="js/search.js"></script>
+                if (status) {
+
+                    status.addEventListener(
+                        'change',
+                        toggleAgreementDate
+                    );
+
+                    toggleAgreementDate();
+                }
+
+            }
+        );
+    </script>
+
+
+    <script src="js/bootstrap.js"></script>
+    <script src="js/jquery.dcjqaccordion.2.7.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="js/jquery.slimscroll.js"></script>
+    <script src="js/jquery.nicescroll.js"></script>
+    <script src="js/jquery.scrollTo.js"></script>
+    <script src="js/search.js"></script>
 
 </body>
+
 </html>
 
 <?php ob_end_flush(); ?>

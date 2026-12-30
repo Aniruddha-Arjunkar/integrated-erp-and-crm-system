@@ -2302,6 +2302,392 @@
     }
 }
 
+/* ======================================================================================= */
+/* ================================ AGREEMENT CANDIDATES DETAIL ========================== */
+/* ======================================================================================= */
+
+.agreement-detail-shell {
+    max-width: 1320px;
+}
+
+.agreement-detail-heading {
+    align-items: center;
+}
+
+.agreement-detail-back,
+.agreement-action-primary,
+.agreement-action-danger,
+.agreement-action-warning,
+.agreement-action-schedule,
+.agreement-action-disabled,
+.agreement-payment-edit {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none !important;
+    transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.agreement-detail-back {
+    flex: 0 0 auto;
+    border-color: #dfcce9;
+    background: #fff;
+    color: #59356d;
+}
+
+.agreement-detail-back:hover,
+.agreement-detail-back:focus-visible {
+    background: #f7effc;
+    color: #4b176b;
+    transform: translateY(-1px);
+}
+
+.agreement-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px;
+    margin: -4px 0 18px;
+}
+
+.agreement-action-primary,
+.agreement-action-schedule {
+    background: linear-gradient(135deg, #7626b8, #54158c);
+    color: #fff;
+    box-shadow: 0 4px 11px rgba(90, 24, 154, .15);
+}
+
+.agreement-action-primary:hover,
+.agreement-action-schedule:hover {
+    background: linear-gradient(135deg, #842fc7, #461071);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.agreement-action-danger {
+    border-color: #edc9d0;
+    background: #fff2f3;
+    color: #a2354b;
+}
+
+.agreement-action-danger:hover {
+    background: #fde7eb;
+    color: #85263a;
+    transform: translateY(-1px);
+}
+
+.agreement-action-warning {
+    border-color: #dfcce9;
+    background: #f4eafd;
+    color: #5a189a;
+}
+
+.agreement-action-warning:hover {
+    background: #ead8f7;
+    color: #461071;
+    transform: translateY(-1px);
+}
+
+.agreement-action-disabled {
+    border-color: #e8e1eb;
+    background: #f7f5f8;
+    color: #827989;
+}
+
+.agreement-detail-card {
+    margin-top: 15px;
+    padding: 20px 22px;
+    border: 1px solid #e9dff0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 7px 20px rgba(48, 20, 72, .045);
+}
+
+.agreement-detail-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.agreement-detail-section-heading > span {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 11px;
+    background: #f3e9fb;
+    color: #681da2;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.agreement-detail-section-heading h2 {
+    margin: 0;
+    color: #2d183b;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.agreement-detail-section-heading p {
+    margin: 3px 0 0;
+    color: #8a7c91;
+    font-size: 11px;
+}
+
+.agreement-detail-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 18px;
+    margin: 0;
+}
+
+.agreement-detail-facts > div {
+    min-width: 0;
+    padding: 12px 0;
+    border-top: 1px solid #f0eaf4;
+}
+
+.agreement-detail-facts dt {
+    margin-bottom: 5px;
+    color: #887991;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.agreement-detail-facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #342344;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.agreement-experience-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.agreement-detail-fact-wide {
+    grid-column: 1 / -1;
+}
+
+.agreement-detail-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8deef;
+    border-radius: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #b794d6 #f7f2fa;
+}
+
+.agreement-detail-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.agreement-detail-table th,
+.agreement-detail-table td {
+    padding: 11px 13px;
+    border: 1px solid #e9e0ef;
+    color: #40334a;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.agreement-detail-table thead th {
+    background: linear-gradient(120deg, #4f176f, #7626a8 52%, #5a189a);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.agreement-detail-table tbody th[scope="row"] {
+    background: #faf6fd;
+    color: #4b176b;
+    font-weight: 800;
+}
+
+.agreement-detail-table tbody tr:nth-child(even) td {
+    background: #fdfaff;
+}
+
+.agreement-detail-empty {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px dashed #ddcbe8;
+    border-radius: 9px;
+    background: #fcfaff;
+    color: #776783;
+    font-size: 13px;
+}
+
+.agreement-payment-status {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #f2e8fb;
+    color: #5a189a;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.agreement-payment-edit {
+    min-height: 32px;
+    padding: 0 10px;
+    border-color: #dfcce9;
+    background: #f7effc;
+    color: #5a189a;
+    white-space: nowrap;
+}
+
+.agreement-payment-edit:hover {
+    background: #6b21a8;
+    color: #fff;
+}
+
+.agreement-payment-totals {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.agreement-payment-totals strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border: 1px solid #e4d4ef;
+    border-radius: 9px;
+    background: #f9f4fc;
+    color: #4d315d;
+    font-size: 12px;
+}
+
+.agreement-payment-totals strong span {
+    color: #55178a;
+    font-size: 14px;
+}
+
+.agreement-payment-totals .agreement-balance-total {
+    border-color: #edc9d0;
+    background: #fff5f6;
+    color: #873246;
+}
+
+.agreement-payment-totals .agreement-balance-total span {
+    color: #a2354b;
+}
+
+/* ===================================================================== */
+/* ======================= SIDEBAR CUNSULTANCY CLASSES ================= */
+/* ===================================================================== */
+
+.consultancy-module-class {
+    background: linear-gradient(120deg, #4c1d95 0%, #6d28d9 52%, #7e22ce 100%) !important;
+    border-radius: 10px;
+}
+
+.sidebar-menu > li.consultancy-module-class > a,
+.sidebar-menu > li.consultancy-module-class > a:hover,
+.sidebar-menu > li.consultancy-module-class.open > a {
+    background: transparent !important;
+    color: #fff !important;
+}
+
+.sidebar-menu > li.consultancy-module-class > a:hover {
+    background: rgba(255, 255, 255, .13) !important;
+}
+
+.sidebar-menu ul.consultancy-sub {
+    margin-top: 5px;
+    padding: 5px;
+    border: 1px solid rgba(221, 194, 255, .18);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #51218f 0%, #6325a8 100%);
+    box-shadow: 0 4px 12px rgba(36, 10, 71, .18);
+}
+
+.sidebar-menu ul.consultancy-sub li a {
+    border-radius: 7px;
+    color: #fff !important;
+    transition: background .2s ease, color .2s ease, padding-left .2s ease;
+}
+
+.sidebar-menu ul.consultancy-sub li a:hover,
+.sidebar-menu ul.consultancy-sub li a.active {
+    background: #c580f0 !important;
+    color: #32105c !important;
+}
+
+.sidebar-menu ul.consultancy-sub ul.sub {
+    margin: 4px 0 7px 8px;
+    padding: 5px;
+    border: 1px solid rgba(221, 194, 255, .2);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #42166f, #54208b) !important;
+}
+
+.sidebar-menu ul.consultancy-sub ul.sub li a:hover,
+.sidebar-menu ul.consultancy-sub ul.sub li a.active {
+    background: #d8c2f6 !important;
+    color: #32105c !important;
+}
+
+@media (max-width: 760px) {
+    .agreement-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .agreement-detail-actions {
+        justify-content: flex-start;
+    }
+
+    .agreement-detail-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .agreement-detail-card {
+        padding: 16px 13px;
+    }
+
+    .agreement-detail-facts,
+    .agreement-experience-facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .agreement-detail-fact-wide {
+        grid-column: auto;
+    }
+
+    .agreement-detail-actions > a,
+    .agreement-detail-actions > span {
+        flex: 1 1 100%;
+    }
+}
+
 /*======================================================================================= */
 /*============================= ADD STUDENT PAGE CSS ==================================== */
 /*======================================================================================= */

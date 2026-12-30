@@ -107,17 +107,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 mysqli_close($conn); 
 ?> 
  
-<section id="main-content"> 
-<section class="wrapper"> 
+<section id="main-consultancy-content"> 
+<section class="out-wrapper"> 
 
-<div class="reg-w3"> 
+<div class="inner-wrapper"> 
 
-    <div class="refollowup-card">
+    <div class="universal-form">
 
         <!-- Header -->
-        <div class="refollowup-header">
-            <div class="refollowup-title">
-                <span class="phone-icon">📅</span>
+        <div class="con-form-header">
+            <div class="form-title">
+                <span class="con-form-header-icon">📅</span>
                 <div>
                     <h2>Schedule Interview</h2>
                     <p>Schedule interview for candidate</p>
@@ -126,11 +126,11 @@ mysqli_close($conn);
         </div>
 
         <!-- Form -->
-        <form action="" method="post" class="refollowup-form">
+        <form action="" method="post" class="con-actual-form">
 
             <!-- Candidate Name -->
-            <div class="form-row">
-                <div class="form-group">
+            
+                <div class="con-actual-form-group">
                     <label for="name">Candidate Name</label>
                     <input 
                         type="text" 
@@ -142,12 +142,12 @@ mysqli_close($conn);
                         readonly
                     >
                 </div>
-            </div>
+            
 
             <!-- Interview Date & Time -->
-            <div class="form-row">
+            <div class="con-actual-form-row">
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label for="interview_date">Interview Date</label>
                     <input 
                         type="date" 
@@ -157,7 +157,7 @@ mysqli_close($conn);
                     >
                 </div>
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label for="interview_time">Interview Time</label>
                     <input 
                         type="time" 
@@ -170,9 +170,9 @@ mysqli_close($conn);
             </div>
 
             <!-- Company & Position -->
-            <div class="form-row">
+            <div class="con-actual-form-row">
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label for="company_name">Company Name</label>
 
                     <select 
@@ -191,7 +191,7 @@ mysqli_close($conn);
                     </select>
                 </div>
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label for="position">Position</label>
                     <input 
                         type="text" 
@@ -205,9 +205,9 @@ mysqli_close($conn);
             </div>
 
             <!-- Interview Round -->
-            <div class="form-row">
+            <div class="con-actual-form-row">
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label for="interview_round">Interview Round</label>
 
                     <select 
@@ -222,7 +222,7 @@ mysqli_close($conn);
                     </select>
                 </div>
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label for="hr_name">Managed By</label>
                     <input 
                         type="text" 
@@ -236,9 +236,9 @@ mysqli_close($conn);
             </div>
 
             <!-- Remark -->
-            <div class="form-row">
+          
 
-                <div class="form-group full-width">
+                <div class="con-actual-form-group">
                     <label for="remark">Remark</label>
                     <input 
                         type="text" 
@@ -248,10 +248,10 @@ mysqli_close($conn);
                     >
                 </div>
 
-            </div>
+            
 
             <!-- Submit -->
-            <button type="submit" name="submit" class="submit-btn">
+            <button type="submit" name="submit" class="form-submit-btn">
                 <span>📅</span>
                 Schedule Interview
             </button>
