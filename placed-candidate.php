@@ -144,18 +144,18 @@ mysqli_close($conn);
 
 <?php if (isset($status) && $status == 'Placed'): ?>
 
-<section id="main-content">
-    <section class="wrapper">
+<section id="main-consultancy-content">
+    <section class="out-wrapper">
 
-        <div class="reg-w3">
+        <div class="inner-wrapper">
 
-            <div class="refollowup-card">
+            <div class="universal-form">
 
                 <!-- HEADER -->
-                <div class="refollowup-header">
+                <div class="con-form-header">
 
-                    <div class="refollowup-title">
-                        <span class="phone-icon">📞</span>
+                    <div class="form-title">
+                        <span class="con-form-header-icon">📞</span>
 
                         <div>
                             <h2>Placement & Payment Details</h2>
@@ -167,12 +167,12 @@ mysqli_close($conn);
 
 
                 <!-- FORM -->
-                <form action="" method="post" class="refollowup-form">
+                <form action="" method="post" class="con-actual-form">
 
                     <!-- PLACEMENT DETAILS -->
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label for="salary_package">
                                 Salary Package
@@ -189,7 +189,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label for="joining_date">
                                 Joining Date
@@ -208,9 +208,9 @@ mysqli_close($conn);
 
 
                     <!-- PAYMENT TYPE -->
-                    <div class="form-row">
+                    
 
-                        <div class="form-group full-width">
+                        <div class="con-actual-form-group">
 
                             <label for="payment_type">
                                 Payment Type
@@ -229,7 +229,7 @@ mysqli_close($conn);
 
                         </div>
 
-                    </div>
+                 
 
 
                     <!-- COMPANY PAYMENT -->
@@ -239,7 +239,7 @@ mysqli_close($conn);
                         style="display:none;"
                     >
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label for="company_pay_amount">
                                 Company Pay Amount (Base)
@@ -257,7 +257,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label for="company_pay_date">
                                 Company Pay Date
@@ -272,7 +272,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group full-width">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 <input
@@ -315,7 +315,7 @@ mysqli_close($conn);
                         style="display:none;"
                     >
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label for="candidate_pay_amount">
                                 Candidate Pay Amount (Base)
@@ -333,7 +333,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label for="candidate_pay_date">
                                 Candidate Pay Date
@@ -348,7 +348,7 @@ mysqli_close($conn);
                         </div>
 
 
-                        <div class="form-group full-width">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 <input
@@ -365,7 +365,7 @@ mysqli_close($conn);
 
                         <div
                             id="candidate_gst_details"
-                            class="form-group full-width"
+                            class="con-actual-form-group"
                             style="display:none;"
                         >
 
@@ -385,20 +385,20 @@ mysqli_close($conn);
 
 
                     <!-- SUBMIT -->
-                    <div class="form-row">
+                    
 
-                        <div class="form-group full-width">
+                      
 
                             <button
                                 type="submit"
-                                class="submit-btn"
+                                class="form-submit-btn"
                             >
                                 📞 Update Placement Details
                             </button>
 
-                        </div>
+                 
 
-                    </div>
+               
 
                 </form>
 

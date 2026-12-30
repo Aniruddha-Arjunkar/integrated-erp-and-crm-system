@@ -29,137 +29,139 @@ if (!$result) {
     die("Query failed: " . mysqli_error($conn));
 }
 ?>
+
 <body>
-<section id="main-content">
+    <section id="main-consultancy-content">
 
-    <div class="view-clients-page">
+        <div class="cons-view-data-page">
 
-        <div class="view-clients-header">
-            <div class="view-clients-title-wrap">
-                <h1 class="view-clients-title">
-                    Rejected Candidate List
-                </h1>
-
-               
+            <div class="cons-view-data-page-header">
+                <div class="cons-view-title-wrap">
+                    <h1 class="cons-table-title">
+                        Rejected Candidate List
+                    </h1>
+                </div>
             </div>
-        </div>
 
-        <div class="view-clients-card">
-               <div class="view-client-search-wrap">
-    <span class="view-client-search-icon">🔍</span>
+            <div class="cons-table-card">
+                <div class="view-record-search-wrap">
+                    <span class="view-records-search-icon">
+                        🔍
+                    </span>
 
-    <input type="text"
-           id="txt_searchall"
-           class="view-client-search"
-           placeholder="Search"
-           onkeyup="searchTable()">
-</div>
+                    <input type="text"
+                        id="txt_searchall"
+                        class="table-record-search"
+                        placeholder="Search"
+                        onkeyup="searchTable()">
+                </div>
 
-<BR>
+              
 
-                
-                <?php if (mysqli_num_rows($result) > 0): ?>            
-                   
-                        <div class="view-clients-table-wrapper">
-    <table class="view-clients-table" id="rejectedCandidatesTable">
+
+                <?php if (mysqli_num_rows($result) > 0): ?>
+
+                    <div class="cons-table-wrapper">
+                        <table class="cons-actual-table" id="rejectedCandidatesTable">
                             <thead>
                                 <tr>
-                <th style="min-width: 150px;">Name</th>
-<th style="min-width: 250px;">Email</th>
-<th style="min-width: 150px;">Phone</th>
-<th style="min-width: 50px;">Interview Date</th>
-<th style="min-width: 150px;">Position</th>
-<th style="min-width: 220px;">Rejection Reason</th>
-<th style="min-width: 100px;">Interview Status</th>
-<th style="min-width: 200px;">Action</th>
+                                    <th style="min-width: 150px;">Name</th>
+                                    <th style="min-width: 250px;">Email</th>
+                                    <th style="min-width: 150px;">Phone</th>
+                                    <th style="min-width: 50px;">Interview Date</th>
+                                    <th style="min-width: 150px;">Position</th>
+                                    <th style="min-width: 220px;">Rejection Reason</th>
+                                    <th style="min-width: 100px;">Interview Status</th>
+                                    <th style="min-width: 200px;">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php while ($candidate = mysqli_fetch_assoc($result)): ?>
                                     <tr>
                                         <td><?= htmlspecialchars($candidate['name']) ?></td>
-<td><?= htmlspecialchars($candidate['email']) ?></td>
-<td><?= htmlspecialchars($candidate['phone']) ?></td>
+                                        <td><?= htmlspecialchars($candidate['email']) ?></td>
+                                        <td><?= htmlspecialchars($candidate['phone']) ?></td>
                                         <td><?= htmlspecialchars($candidate['interview_date']) ?></td>
                                         <td><?= htmlspecialchars($candidate['position']) ?></td>
                                         <td><?= htmlspecialchars($candidate['rejection_reason']) ?></td>
                                         <td><?= htmlspecialchars($candidate['interview_status']) ?></td>
                                         <td>
                                             <!-- Button to Reschedule Interview or other actions -->
-                                         <a href="reschedule-interview.php?id=<?= $candidate['interview_id'] ?>&status=Rescheduled"
-   class="btn btn-warning view-client-excel-btn">
-    Reschedule Interview
-</a>
+                                            <a href="reschedule-interview.php?id=<?= $candidate['interview_id'] ?>&status=Rescheduled"
+                                                class="table-record-action-btn">
+                                                Reschedule Interview
+                                            </a>
                                         </td>
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>
                         </table>
                     </div>
-                    </div>
-                <?php else: ?>
-                 <p class="view-client-no-data">
-    No rejected candidates found.
-</p>
-                <?php endif; ?>
             </div>
+        <?php else: ?>
+            <p class="view-client-no-data">
+                No rejected candidates found.
+            </p>
+        <?php endif; ?>
+        </div>
         </div>
     </section>
-</section>
+    </section>
 
-<?php
-mysqli_close($conn);
-include 'footer.php'; // Assuming footer.php contains your footer section
-?>
+    <?php
+    mysqli_close($conn);
+    include 'footer.php'; // Assuming footer.php contains your footer section
+    ?>
 
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/footable@3.1.6/dist/footable.all.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/footable@3.1.6/dist/footable.all.min.js"></script>
 
-<script>
-    // Initialize Footable for sorting, pagination, and filtering
-    $(document).ready(function() {
-        $('#rejectedCandidatesTable').footable();
-    });
+    <script>
+        // Initialize Footable for sorting, pagination, and filtering
+        $(document).ready(function() {
+            $('#rejectedCandidatesTable').footable();
+        });
 
-    // Custom search functionality (filter rows based on search input)
-    function searchTable() {
-        var input, filter, table, tr, td, i, txtValue;
-        input = document.getElementById('txt_searchall');
-        filter = input.value.toLowerCase();
-        table = document.getElementById('rejectedCandidatesTable');
-        tr = table.getElementsByTagName('tr');
-        
-        // Loop through all rows and hide those that don't match the search
-        for (i = 1; i < tr.length; i++) { // Start from 1 to skip the header row
-            td = tr[i].getElementsByTagName('td');
-            var rowMatches = false;
-            
-            // Check each cell in the row to see if it matches the search query
-            for (var j = 0; j < td.length; j++) {
-                if (td[j]) {
-                    txtValue = td[j].textContent || td[j].innerText;
-                    if (txtValue.toLowerCase().indexOf(filter) > -1) {
-                        rowMatches = true;
+        // Custom search functionality (filter rows based on search input)
+        function searchTable() {
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById('txt_searchall');
+            filter = input.value.toLowerCase();
+            table = document.getElementById('rejectedCandidatesTable');
+            tr = table.getElementsByTagName('tr');
+
+            // Loop through all rows and hide those that don't match the search
+            for (i = 1; i < tr.length; i++) { // Start from 1 to skip the header row
+                td = tr[i].getElementsByTagName('td');
+                var rowMatches = false;
+
+                // Check each cell in the row to see if it matches the search query
+                for (var j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                            rowMatches = true;
+                        }
                     }
                 }
-            }
-            
-            // Show or hide the row based on whether a match was found
-            if (rowMatches) {
-                tr[i].style.display = "";
-            } else {
-                tr[i].style.display = "none";
+
+                // Show or hide the row based on whether a match was found
+                if (rowMatches) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
             }
         }
-    }
-</script>
-<script src="js/bootstrap.js"></script>
-<script src="js/jquery.dcjqaccordion.2.7.js"></script>
-<script src="js/scripts.js"></script>
-<script src="js/jquery.slimscroll.js"></script>
-<script src="js/jquery.nicescroll.js"></script>
-<!--[if lte IE 8]><script language="javascript" type="text/javascript" src="js/flot-chart/excanvas.min.js"></script><![endif]-->
-<script src="js/jquery.scrollTo.js"></script>
-<script src="js/search.js"></script>
+    </script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/jquery.dcjqaccordion.2.7.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="js/jquery.slimscroll.js"></script>
+    <script src="js/jquery.nicescroll.js"></script>
+    <!--[if lte IE 8]><script language="javascript" type="text/javascript" src="js/flot-chart/excanvas.min.js"></script><![endif]-->
+    <script src="js/jquery.scrollTo.js"></script>
+    <script src="js/search.js"></script>
 </body>
+
 </html>

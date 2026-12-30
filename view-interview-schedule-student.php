@@ -51,390 +51,349 @@ $count = mysqli_num_rows($result);
 
 <body>
     <style>
-.view-clients-filter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
+        .view-clients-filter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
 
-.today-schedule-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+        .today-schedule-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -12px;
+            gap: 6px;
+            background: linear-gradient(180deg, #651dad 0%, #53148f 100%);
+            color: #fff !important;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.22s ease,
+              background 0.22s ease;
+        }
 
-    background: #2058d8;
-    color: #fff !important;
+        .today-schedule-btn:hover {
+            background: linear-gradient(180deg, #591a98 0%, #461178 100%);
+            color: #fff !important;
+            transform: translateY(-1px);
+        }
+    </style>
 
-    padding: 10px 18px;
-    border-radius: 6px;
+    <section id="main-consultancy-content">
 
-    text-decoration: none !important;
-    font-size: 14px;
-    font-weight: 600;
+        <div class="cons-view-data-page">
 
-    white-space: nowrap;
-}
-
-.today-schedule-btn:hover {
-    background: #1646b5;
-    color: #fff !important;
-}
-</style>
-
-<section id="main-content">
-
-    <div class="view-clients-page">
-
-        <!-- =========================================
+            <!-- =========================================
              PAGE HEADER
         ========================================== -->
-        <div class="view-clients-header">
+            <div class="cons-view-data-page-header">
 
-            <div class="view-clients-title-wrap">
+                <div class="cons-view-title-wrap">
 
-              <h2 class="view-clients-title">
-    <span class="view-clients-title-icon">📅</span>
-    Interview Schedule Student
-
-    <span
-        style="
-            display:inline-flex;
-            align-items:center;
-            justify-content:center;
-            min-width:50px;
-            height:28px;
-            padding:0 9px;
-            margin-left:10px;
-            background:#2058d8;
-            color:#fff;
-            border-radius:20px;
-            font-size:12px;
-            font-weight:600;
-            vertical-align:middle;
-             margin-left:500px;
-        "
-    >
-        <?= $count; ?> records
-    </span>
-</h2>
-               
-              
+                    <h2 class="cons-table-title">
+                        <span class="cons-table-title-icon">📅</span>
+                        Interview Schedule Student
+                    </h2>
+                </div>
+                <span class="cons-record-count">
+                    <?= $count; ?> records
+                </span>
 
             </div>
 
-        </div>
-
-
-        <!-- =========================================
-             MAIN CARD
-        ========================================== -->
-        <div class="view-clients-card">
 
             <!-- =========================================
+                     MAIN CARD
+            ======================================= -->
+            <div class="cons-table-card">
+
+                <!-- =========================================
                  SEARCH + TODAY'S SCHEDULE
             ========================================== -->
-            <div class="view-clients-filter">
+                <div class="table-data-filter-section">
 
-                <!-- SEARCH -->
-                <div class="view-client-search-wrap">
+                    <!-- SEARCH -->
+                    <div class="view-record-search-wrap">
 
-                    <span class="view-client-search-icon">
-                        🔍
-                    </span>
+                        <span class="view-records-search-icon">
+                            🔍
+                        </span>
 
-                    <input
-                        type="text"
-                        id="txt_searchall"
-                        class="view-client-search"
-                        placeholder="Search"
-                    >
+                        <input
+                            type="text"
+                            id="txt_searchall"
+                            class="table-record-search"
+                            placeholder="Search Records">
+
+                    </div>
+
+
+                    <!-- TODAY'S SCHEDULE BUTTON -->
+                    <a
+                        href="view-todays-schedule-interview.php"
+                        class="today-schedule-btn">
+                        <i class="fa fa-calendar"></i>
+                         Today's Schedule Candidate
+                    </a>
 
                 </div>
 
 
-                <!-- TODAY'S SCHEDULE BUTTON -->
-               <a
-    href="view-todays-schedule-interview.php"
-   class="today-schedule-btn"
-    
->
-    <i class="fa fa-calendar"></i>
-    &nbsp; Today's Schedule Candidate
-</a>
-
-            </div>
-
-
-            <!-- =========================================
+                <!-- =========================================
                  TABLE
             ========================================== -->
-            <div class="view-clients-table-wrapper">
+                <div class="cons-table-wrapper">
 
-                <table class="view-clients-table">
+                    <table class="cons-actual-table">
 
-                    <thead>
+                        <thead>
 
-                        <tr>
-<th>Sr. No.</th>
-                            <th>Candidate Name</th>
+                            <tr>
+                                <th>Sr. No.</th>
+                                <th>Candidate Name</th>
+                                <th>Company Name</th>
+                                <th>Position</th>
+                                <th>Interview Date</th>
+                                <th>Interview Time</th>
+                                <th>Managed By</th>
+                                <th>Remark</th>
+                                <th>Interview Status</th>
+                                <th>Action</th>
+                            </tr>
 
-                            <th>Company Name</th>
-
-                            <th>Position</th>
-
-                            <th>Interview Date</th>
-
-                            <th>Interview Time</th>
-
-                            <th>Managed By</th>
-
-                            <th>Remark</th>
-
-                            <th>Interview Status</th>
-
-                            <th>Action</th>
-
-                        </tr>
-
-                    </thead>
+                        </thead>
 
 
-                    <tbody>
+                        <tbody>
 
-                <?php 
-$sr_no = 1;
+                            <?php
+                            $sr_no = 1;
 
-while ($row = mysqli_fetch_assoc($result)): 
-?>
+                            while ($row = mysqli_fetch_assoc($result)):
+                            ?>
 
-<tr>
-     <!-- SR NO -->
-    <td style="text-align:center;">
-        <?= $sr_no++; ?>
-    </td>
+                                <tr>
+                                    <!-- SR NO -->
+                                    <td style="text-align:center;">
+                                        <?= $sr_no++; ?>
+                                    </td>
 
-                            <!-- =================================
+                                    <!-- =================================
                                  CANDIDATE NAME
                             ================================== -->
-                           <td class="view-client-name">
-    <a href="view-agreement-details.php?id=<?= $row['candidate_id']; ?>">
-        <?= htmlspecialchars($row['candidate_name']); ?>
-    </a>
-</td>
+                                    <td class="view-client-name">
+                                        <a href="view-agreement-details.php?id=<?= $row['candidate_id']; ?>">
+                                            <?= htmlspecialchars($row['candidate_name']); ?>
+                                        </a>
+                                    </td>
 
-                            <!-- =================================
+                                    <!-- =================================
                                  COMPANY NAME
                             ================================== -->
-                            <td>
+                                    <td>
 
-                                <?= htmlspecialchars($row['company_name']); ?>
+                                        <?= htmlspecialchars($row['company_name']); ?>
 
-                            </td>
+                                    </td>
 
 
-                            <!-- =================================
+                                    <!-- =================================
                                  POSITION
                             ================================== -->
-                            <td class="view-client-service">
+                                    <td class="view-client-service">
 
-                                <?= htmlspecialchars($row['position']); ?>
+                                        <?= htmlspecialchars($row['position']); ?>
 
-                            </td>
+                                    </td>
 
 
-                            <!-- =================================
+                                    <!-- =================================
                                  INTERVIEW DATE
                             ================================== -->
-                            <td class="view-client-date-cell">
+                                    <td class="view-client-date-cell">
 
-                                <?= htmlspecialchars($row['interview_date']); ?>
+                                        <?= htmlspecialchars($row['interview_date']); ?>
 
-                            </td>
+                                    </td>
 
 
-                            <!-- =================================
+                                    <!-- =================================
                                  INTERVIEW TIME
                             ================================== -->
-                            <td class="view-client-date-cell">
+                                    <td class="view-client-date-cell">
 
-                                <?= htmlspecialchars($row['interview_time']); ?>
+                                        <?= htmlspecialchars($row['interview_time']); ?>
 
-                            </td>
+                                    </td>
 
 
-                            <!-- =================================
+                                    <!-- =================================
                                  MANAGED BY
                             ================================== -->
-                            <td>
+                                    <td>
 
-                                <?= htmlspecialchars($row['hr_name']); ?>
+                                        <?= htmlspecialchars($row['hr_name']); ?>
 
-                            </td>
+                                    </td>
 
 
-                            <!-- =================================
+                                    <!-- =================================
                                  REMARK
                             ================================== -->
-                            <td>
+                                    <td>
 
-                                <?= htmlspecialchars($row['remark']); ?>
+                                        <?= htmlspecialchars($row['remark']); ?>
 
-                            </td>
+                                    </td>
 
 
-                            <!-- =================================
+                                    <!-- =================================
                                  INTERVIEW ROUND
                             ================================== -->
-                            <td>
+                                    <td>
 
-                                Round <?= htmlspecialchars($row['interview_round']); ?>
+                                        Round <?= htmlspecialchars($row['interview_round']); ?>
 
-                            </td>
+                                    </td>
 
-<!-- =================================
+                                    <!-- =================================
      UPDATE
 ================================== -->
-<td
-    style="
+                                    <td
+                                        style="
         text-align:center;
         white-space:nowrap;
-    "
->
-    <a
-        href="update-interview.php?id=<?= $row['interview_id']; ?>"
-        class="view-client-update-btn"
-        style="
-            text-decoration:none;
-            display:inline-flex;
-            align-items:center;
-            justify-content:center;
-            gap:6px;
-        "
-    >
-        <i class="fa fa-edit"></i>
-        Update
-    </a>
-</td>
-                        </tr>
+    ">
+                                        <a
+                                            href="update-interview.php?id=<?= $row['interview_id']; ?>"
+                                            class="table-record-action-btn"
+                                             >
+                                            <i class="fa fa-edit"></i>
+                                            Update
+                                        </a>
+                                    </td>
+                                </tr>
 
-                    <?php endwhile; ?>
+                            <?php endwhile; ?>
 
-                    </tbody>
+                        </tbody>
 
-                </table>
+                    </table>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
-
-</section>
+    </section>
 
 
-<!-- =========================================
+    <!-- =========================================
      ACTION BUTTON JAVASCRIPT
 ========================================== -->
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
 
-    const searchInput = document.getElementById("txt_searchall");
-    const tableRows = document.querySelectorAll(".view-clients-table tbody tr");
+            const searchInput = document.getElementById("txt_searchall");
+            const tableRows = document.querySelectorAll(".view-clients-table tbody tr");
 
-    if (!searchInput) {
-        return;
-    }
-
-    searchInput.addEventListener("input", function () {
-
-        const searchValue = this.value.toLowerCase().trim();
-        let srNo = 1;
-
-        tableRows.forEach(function (row) {
-
-            // Exclude the Sr. No. and Update columns from searching
-            const cells = row.querySelectorAll("td");
-            let rowText = "";
-
-            for (let i = 1; i < cells.length - 1; i++) {
-                rowText += cells[i].textContent.toLowerCase() + " ";
+            if (!searchInput) {
+                return;
             }
 
-            if (rowText.includes(searchValue)) {
+            searchInput.addEventListener("input", function() {
 
-                row.style.display = "";
+                const searchValue = this.value.toLowerCase().trim();
+                let srNo = 1;
 
-                // Update Sr. No.
-                cells[0].textContent = srNo++;
+                tableRows.forEach(function(row) {
+
+                    // Exclude the Sr. No. and Update columns from searching
+                    const cells = row.querySelectorAll("td");
+                    let rowText = "";
+
+                    for (let i = 1; i < cells.length - 1; i++) {
+                        rowText += cells[i].textContent.toLowerCase() + " ";
+                    }
+
+                    if (rowText.includes(searchValue)) {
+
+                        row.style.display = "";
+
+                        // Update Sr. No.
+                        cells[0].textContent = srNo++;
+
+                    } else {
+
+                        row.style.display = "none";
+
+                    }
+
+                });
+
+            });
+
+        });
+    </script>
+    <script>
+        function toggleActions(button) {
+
+            const container = button.nextElementSibling;
+
+            if (container.classList.contains("show")) {
+
+                container.classList.remove("show");
+
+                button.classList.remove("active");
 
             } else {
 
-                row.style.display = "none";
+                container.classList.add("show");
+
+                button.classList.add("active");
 
             }
 
-        });
-
-    });
-
-});
-</script>
-<script>
-
-function toggleActions(button) {
-
-    const container = button.nextElementSibling;
-
-    if (container.classList.contains("show")) {
-
-        container.classList.remove("show");
-
-        button.classList.remove("active");
-
-    } else {
-
-        container.classList.add("show");
-
-        button.classList.add("active");
-
-    }
-
-}
-
-</script>
+        }
+    </script>
 
 
-<!-- =========================================
+    <!-- =========================================
      FOOTER SCRIPTS
 ========================================== -->
-<script src="js/bootstrap.js"></script>
-<script src="js/jquery.dcjqaccordion.2.7.js"></script>
-<script src="js/scripts.js"></script>
-<script src="js/jquery.slimscroll.js"></script>
-<script src="js/jquery.nicescroll.js"></script>
-<script src="js/jquery.scrollTo.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/jquery.dcjqaccordion.2.7.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="js/jquery.slimscroll.js"></script>
+    <script src="js/jquery.nicescroll.js"></script>
+    <script src="js/jquery.scrollTo.js"></script>
 
 </body>
+
 </html>
 <script>
-function toggleActions(button) {
+    function toggleActions(button) {
 
-    const container = button.nextElementSibling;
+        const container = button.nextElementSibling;
 
-    if (container.classList.contains("show")) {
+        if (container.classList.contains("show")) {
 
-        container.classList.remove("show");
-        button.classList.remove("active");
+            container.classList.remove("show");
+            button.classList.remove("active");
 
-    } else {
+        } else {
 
-        container.classList.add("show");
-        button.classList.add("active");
+            container.classList.add("show");
+            button.classList.add("active");
 
+        }
     }
-}
 </script>
 <!-- Footer -->
 <script src="js/bootstrap.js"></script>
@@ -445,6 +404,7 @@ function toggleActions(button) {
 <script src="js/jquery.scrollTo.js"></script>
 
 </body>
+
 </html>
 
 <?php

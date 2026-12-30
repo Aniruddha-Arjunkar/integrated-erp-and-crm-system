@@ -48,20 +48,20 @@ if (isset($_GET['id'])) {
         $post_graduation = mysqli_real_escape_string($conn, $row['post_graduation'] ?? '');
         $post_graduation_percentage = is_numeric($row['post_graduation_percentage']) ? $row['post_graduation_percentage'] : "NULL";
         $post_graduation_year_of_passing = mysqli_real_escape_string($conn, $row['post_graduation_year_of_passing'] ?? '');
-        
-        
-        
-        // ✅ ADD DUPLICATE CHECK HERE
-    $duplicate_check_sql = "SELECT * FROM tbl_agreement WHERE name = '$name' AND phone = '$phone'";
-    $duplicate_check_result = mysqli_query($conn, $duplicate_check_sql);
 
-    if (mysqli_num_rows($duplicate_check_result) > 0) {
-        echo "<script>alert('This candidate (name & phone) already exists in the agreement.'); window.location.href='view-details.php?id=$Id';</script>";
-        exit();
-    }
-  
-  
-           $status = 'Not Agreed'; // Missing in your original code    
+
+
+        // ✅ ADD DUPLICATE CHECK HERE
+        $duplicate_check_sql = "SELECT * FROM tbl_agreement WHERE name = '$name' AND phone = '$phone'";
+        $duplicate_check_result = mysqli_query($conn, $duplicate_check_sql);
+
+        if (mysqli_num_rows($duplicate_check_result) > 0) {
+            echo "<script>alert('This candidate (name & phone) already exists in the agreement.'); window.location.href='view-details.php?id=$Id';</script>";
+            exit();
+        }
+
+
+        $status = 'Not Agreed'; // Missing in your original code    
         // Insert into tbl_not_interested_student (now including experience_description and address)
         $insert_sql = "INSERT INTO tbl_agreement (
             name, phone, email, address, experience, experience_description, skills, dob, gender, 
@@ -104,175 +104,183 @@ $total_count = mysqli_num_rows($result);
 
 
 
-    <!-- Main content start -->
-  <section id="main-content">
+<!-- Main content start -->
+<section id="main-consultancy-content">
+    <section class="out-wrapper">
 
-    <div class="view-clients-page">
+        <div class="cons-view-data-page">
 
-        <div class="view-clients-header">
-            <div class="view-clients-title-wrap">
+            <div class="cons-view-data-page-header">
+                <div class="cons-view-title-wrap">
 
-                <h1 class="view-clients-title">
-    PCA Not Agreed Candidates
-  <span style="font-size:14px; font-weight:600; margin-left:400px;">
-        Total Candidates: <?= $total_count; ?>
-    </span>
-</h1>
-              
+                    <h1 class="cons-table-title">
+                        <span class="cons-table-title-icon">
+                            👨‍💼
+                        </span>
+                        PCA Not Agreed Candidates
 
+
+                    </h1>
+                    <p class="cons-table-subtitle">
+                        View and manage all Non PCA candidate records
+                    </p>
+
+
+                </div>
+                <span class="cons-record-count">
+                    Total Candidates: <?= $total_count; ?>
+                </span>
             </div>
-        </div>
 
-        <div class="view-clients-card">
-                
-      
 
-                    <!-- Search input field -->
-                   <div class="view-client-search-wrap">
+            <div class="cons-table-card">
 
-    <span class="view-client-search-icon">🔍</span>
+                <!-- Search input field -->
+                <div class="view-record-search-wrap">
 
-    <input type="text"
-           id="txt_searchall"
-           class="view-client-search"
-           placeholder="Search"
-           onkeyup="searchTable()" />
+                    <span class="view-records-search-icon">🔍</span>
 
-</div>
-                    <BR>
-                    
-                    
-                   <div class="view-clients-table-wrapper">
-     <table class="view-clients-table" id="candidateTable"
-       style="table-layout:fixed !important;">
-<thead>
-    <tr>
-        <th>
-            Sr. No.
-        </th>
+                    <input type="text"
+                        id="txt_searchall"
+                        class="table-record-search"
+                        placeholder="Search Records"
+                        onkeyup="searchTable()" />
 
-        <th style="width:90px !important; min-width:90px !important; max-width:90px !important; padding:8px 4px !important;">Name</th>
-<th style="width:90px !important; min-width:90px !important; max-width:90px !important; padding:8px 4px !important;">
-    Mobile No.
-</th>
+                </div>
+            
 
-    <th style="width:170px !important; min-width:170px !important; max-width:170px !important;">
-    Email
-</th>
 
-        <th style="width:65px !important; min-width:65px !important; max-width:65px !important; padding:8px 4px !important;">
-            Experience
-        </th>
+                <div class="cons-table-wrapper">
+                    <table class="cons-actual-table" id="candidateTable"
+                        style="table-layout:fixed !important;">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Sr. No.
+                                </th>
 
-        <th>Skills</th>
+                                <th style="width:90px !important; min-width:90px !important; max-width:90px !important; padding:8px 4px !important;">Name</th>
+                                <th style="width:90px !important; min-width:90px !important; max-width:90px !important; padding:8px 4px !important;">
+                                    Mobile No.
+                                </th>
 
-        <th style="width:60px !important; min-width:60px !important; max-width:60px !important; padding:8px 3px !important;">
-            Action
-        </th>
-    </tr>
-</thead>
-                            <tbody id="candidateTableBody">
-                                <?php
-                                if (mysqli_num_rows($result) > 0) {
-                                    $srNo = 1;
+                                <th style="width:170px !important; min-width:170px !important; max-width:170px !important;">
+                                    Email
+                                </th>
 
-while ($row = mysqli_fetch_assoc($result)) {
-                                        ?>
-                                   <tr>
-    <td>
-        <?= $srNo++; ?>
-    </td>
+                                <th style="width:65px !important; min-width:65px !important; max-width:65px !important; padding:8px 4px !important;">
+                                    Experience
+                                </th>
 
-    <td>
-        <strong><?= htmlspecialchars($row["name"]); ?></strong>
-    </td>
+                                <th>Skills</th>
 
-  <td style="width:90px !important; min-width:90px !important; max-width:90px !important; padding:8px 4px !important;">
-    <?= htmlspecialchars($row["phone"]); ?>
-</td>
+                                <th style="width:60px !important; min-width:60px !important; max-width:60px !important; padding:8px 3px !important;">
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidateTableBody">
+                            <?php
+                            if (mysqli_num_rows($result) > 0) {
+                                $srNo = 1;
 
-   <td style="width:170px !important; min-width:170px !important; max-width:170px !important;">
-    <?= htmlspecialchars($row["email"]); ?>
-</td>
-    <td style="width:65px !important; min-width:65px !important; max-width:65px !important; padding:8px 4px !important;">
-        <?= htmlspecialchars($row["experience"]); ?>
-    </td>
+                                while ($row = mysqli_fetch_assoc($result)) {
+                            ?>
+                                    <tr>
+                                        <td>
+                                            <?= $srNo++; ?>
+                                        </td>
 
-    <td>
-        <?= htmlspecialchars($row["skills"]); ?>
-    </td>
+                                        <td>
+                                            <strong><?= htmlspecialchars($row["name"]); ?></strong>
+                                        </td>
 
-    <td style="width:60px !important; min-width:60px !important; max-width:60px !important; padding:8px 3px !important; text-align:center;">
-        <a href="view-not-interested.php?id=<?= $row['Id']; ?>"
-           class="view-client-view-btn"
-           style="min-width:45px !important; padding:0 5px !important;">
-            View
-        </a>
-    </td>
-</tr>
-                                        <?php
-                                    }
-                                } else {
-                                  echo "<tr><td colspan='7' class='view-client-no-data'>No records found</td></tr>";
+                                        <td style="width:90px !important; min-width:90px !important; max-width:90px !important; padding:8px 4px !important;">
+                                            <?= htmlspecialchars($row["phone"]); ?>
+                                        </td>
+
+                                        <td style="width:170px !important; min-width:170px !important; max-width:170px !important;">
+                                            <?= htmlspecialchars($row["email"]); ?>
+                                        </td>
+                                        <td style="width:65px !important; min-width:65px !important; max-width:65px !important; padding:8px 4px !important;">
+                                            <?= htmlspecialchars($row["experience"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($row["skills"]); ?>
+                                        </td>
+
+                                        <td style="width:60px !important; min-width:60px !important; max-width:60px !important; padding:8px 3px !important; text-align:center;">
+                                            <a href="view-not-interested.php?id=<?= $row['Id']; ?>"
+                                                class="table-record-action-btn"
+                                            >
+                                                View
+                                            </a>
+                                        </td>
+                                    </tr>
+                            <?php
                                 }
-                                ?>
-                            </tbody>
-                        </table>
-                    </div>
+                            } else {
+                                echo "<tr><td colspan='7' class='view-client-no-data'>No records found</td></tr>";
+                            }
+                            ?>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </section>
+        </div>
     </section>
+</section>
 
-    <!-- JavaScript for search functionality -->
-    <script>
-        // Function to search within the table rows
-      function searchTable() {
-    var input = document.getElementById('txt_searchall');
-    var filter = input.value.toLowerCase();
-    var table = document.getElementById("candidateTable");
-    var rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+<!-- JavaScript for search functionality -->
+<script>
+    // Function to search within the table rows
+    function searchTable() {
+        var input = document.getElementById('txt_searchall');
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById("candidateTable");
+        var rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
 
-    var serialNo = 1;
+        var serialNo = 1;
 
-    for (var i = 0; i < rows.length; i++) {
+        for (var i = 0; i < rows.length; i++) {
 
-        var td = rows[i].getElementsByTagName('td');
+            var td = rows[i].getElementsByTagName('td');
 
-        // Skip "No records found" row
-        if (td.length < 7) {
-            continue;
-        }
+            // Skip "No records found" row
+            if (td.length < 7) {
+                continue;
+            }
 
-        var match = false;
+            var match = false;
 
-        for (var j = 0; j < td.length; j++) {
-            var txtValue = td[j].textContent || td[j].innerText;
+            for (var j = 0; j < td.length; j++) {
+                var txtValue = td[j].textContent || td[j].innerText;
 
-            if (txtValue.toLowerCase().indexOf(filter) > -1) {
-                match = true;
-                break;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    match = true;
+                    break;
+                }
+            }
+
+            if (match) {
+                rows[i].style.display = "";
+
+                // Update serial number
+                td[0].innerText = serialNo;
+                serialNo++;
+
+            } else {
+                rows[i].style.display = "none";
             }
         }
-
-        if (match) {
-            rows[i].style.display = "";
-
-            // Update serial number
-            td[0].innerText = serialNo;
-            serialNo++;
-
-        } else {
-            rows[i].style.display = "none";
-        }
     }
-}
-    </script>
-    <script type="text/javascript">
-  
+</script>
+<script type="text/javascript">
+
 
 </script>
-    <script src="js/bootstrap.js"></script>
+<script src="js/bootstrap.js"></script>
 <script src="js/jquery.dcjqaccordion.2.7.js"></script>
 <script src="js/scripts.js"></script>
 <script src="js/jquery.slimscroll.js"></script>
@@ -280,6 +288,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 <!--[if lte IE 8]><script language="javascript" type="text/javascript" src="js/flot-chart/excanvas.min.js"></script><![endif]-->
 <script src="js/jquery.scrollTo.js"></script>
 </body>
+
 </html>
 
 <?php
