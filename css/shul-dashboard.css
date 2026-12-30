@@ -3249,68 +3249,42 @@ button.primary6 {
 
 .refollowup-table
 .action-buttons {
-
     position: absolute;
-
     right: 8px;
-
-   
-
     width: 145px;
-
     display: none;
-
     flex-direction: column;
-
     gap: 4px;
-
     background: #fff;
-
     padding: 7px;
-
     border:
         1px solid #e2e8f0;
-
     border-radius: 9px;
-
     box-shadow:
         0 15px 35px
         rgba(15,23,42,.16);
-
     z-index: 999;
 }
 
 
 .refollowup-table
 .action-buttons button {
-
     width: 100%;
-
     min-height: 30px;
-
     border: 0;
-
     border-radius: 6px;
-
     padding: 7px 6px;
-
     font-size: 10px;
-
     font-weight: 700;
-
     cursor: pointer;
 }
 
 
 .refollowup-table
 .action-buttons a {
-
     display: block;
-
     width: 100%;
-
     color: inherit !important;
-
     text-decoration: none !important;
 }
 
@@ -3321,27 +3295,21 @@ button.primary6 {
 
 .refollowup-table
 .action-buttons .primary1 {
-
     background: #d1fae5;
-
     color: #047857;
 }
 
 
 .refollowup-table
 .action-buttons .primary2 {
-
     background: #fef3c7;
-
     color: #b45309;
 }
 
 
 .refollowup-table
 .action-buttons .primary3 {
-
     background: #fee2e2;
-
     color: #dc2626;
 }
 
@@ -3357,18 +3325,14 @@ button.primary6 {
 
 .refollowup-table
 .action-buttons .primary5 {
-
     background: #e9d5ff;
-
     color: #7e22ce;
 }
 
 
 .refollowup-table
 .action-buttons .primary6 {
-
     background: #dbeafe;
-
     color: #1d4ed8;
 }
 
@@ -3380,18 +3344,14 @@ button.primary6 {
 @media (max-width: 768px) {
 
     .refollowup-filter-bar {
-
         flex-direction: column;
-
         align-items: stretch;
-
         gap: 8px;
     }
 
 
     .refollowup-search-wrap,
     .refollowup-date-wrap {
-
         width: 100%;
     }
 
@@ -3399,11 +3359,8 @@ button.primary6 {
     .refollowup-search-btn,
     .refollowup-clear-btn,
     .refollowup-back-btn {
-
         width: 100%;
-
         margin-left: 0;
-
         justify-content: center;
     }
 
@@ -3553,13 +3510,10 @@ button.primary6 {
 
 .view-clients-title {
     margin: 0;
-
     display: flex;
     align-items: center;
     gap: 9px;
-
     color: #162d4f;
-
     font-size: 28px;
     line-height: 1.2;
     font-weight: 800;
@@ -3572,9 +3526,7 @@ button.primary6 {
 
 .view-clients-subtitle {
     margin: 6px 0 0;
-
     color: #71809b;
-
     font-size: 12px;
 }
 
@@ -3587,22 +3539,14 @@ button.primary6 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
-
     min-height: 25px;
-
     padding: 5px 11px;
-
     border-radius: 20px;
-
     background: #eef2ff;
-
     color: #4f46e5;
-
     font-size: 11px;
     font-weight: 800;
-
     white-space: nowrap;
 }
 
@@ -3613,13 +3557,9 @@ button.primary6 {
 
 .view-clients-card {
     width: 100%;
-
     background: #fff;
-
     border-radius: 14px;
-
     padding: 20px;
-
     box-shadow:
         0 7px 24px rgba(15, 23, 42, .07);
 }
@@ -3631,15 +3571,10 @@ button.primary6 {
 
 .view-clients-filter {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     width: 100%;
-
     margin-bottom: 18px;
-
     flex-wrap: wrap;
 }
 
@@ -3650,46 +3585,30 @@ button.primary6 {
 
 .view-client-search-wrap {
     position: relative;
-
     width: 250px;
-
     flex-shrink: 0;
 }
 
 .view-client-search-icon {
     position: absolute;
-
     left: 15px;
     top: 50%;
-
     transform: translateY(-50%);
-
     z-index: 2;
-
     font-size: 13px;
-
     pointer-events: none;
 }
 
 .view-client-search {
     width: 100%;
-
     height: 40px;
-
     padding: 0 13px 0 37px;
-
     border: 1px solid #dfe5ef;
-
     border-radius: 9px;
-
     background: #fff;
-
     color: #334155;
-
     font-size: 12px;
-
     outline: none;
-
     transition:
         border-color .2s ease,
         box-shadow .2s ease;

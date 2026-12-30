@@ -168,18 +168,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 mysqli_close($conn); 
 ?>
 
-<section id="main-content"> 
-<section class="wrapper"> 
+<section id="main-consultancy-content"> 
+<section class="out-wrapper"> 
 
 <!-- Main content start -->
-<div class="reg-w3"> 
+<div class="inner-wrapper"> 
 
-    <div class="refollowup-card">
+    <div class="universal-form">
 
         <!-- Header -->
-        <div class="refollowup-header">
-            <div class="refollowup-title">
-                <span class="phone-icon">📄</span>
+        <div class="con-form-header">
+            <div class="form-title">
+                <span class="con-form-header-icon">📄</span>
                 <div>
                     <h2>Agreement</h2>
                     <p>Submit student agreement details</p>
@@ -188,12 +188,12 @@ mysqli_close($conn);
         </div>
 
         <!-- Form -->
-        <form action="" method="post" class="refollowup-form">
+        <form action="" method="post" class="con-actual-form">
 
-            <div class="form-row">
+            <div class="con-actual-form-row">
 
                 <!-- Name -->
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Name</label>
                     <input 
                         type="text" 
@@ -206,7 +206,7 @@ mysqli_close($conn);
                 </div>
 
                 <!-- Phone -->
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Phone</label>
                     <input 
                         type="text" 
@@ -220,10 +220,10 @@ mysqli_close($conn);
 
             </div>
 
-            <div class="form-row">
+            <div class="con-actual-form-row">
 
                 <!-- Email -->
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Email</label>
                     <input 
                         type="email" 
@@ -235,7 +235,7 @@ mysqli_close($conn);
                 </div>
 
                 <!-- Experience -->
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Experience</label>
                     <input 
                         type="text" 
@@ -249,10 +249,10 @@ mysqli_close($conn);
 
             </div>
 
-            <div class="form-row">
+            <div class="con-actual-form-row">
 
                 <!-- Skills -->
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Skills</label>
                     <input 
                         type="text" 
@@ -265,7 +265,7 @@ mysqli_close($conn);
                 </div>
 
                 <!-- Agreement Date -->
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Agreement Date</label>
                     <input 
                         type="date" 
@@ -278,7 +278,7 @@ mysqli_close($conn);
             </div>
 
             <!-- Submit -->
-            <button type="submit" name="submit" class="submit-btn">
+            <button type="submit" name="submit" class="form-submit-btn">
                 <span>📄</span>
                 Submit Agreement
             </button>

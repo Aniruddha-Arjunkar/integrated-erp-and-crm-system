@@ -362,9 +362,7 @@ if (
 
                 Good Morning,
                 <?= htmlspecialchars($header_name) ?>
-
                 👋
-
             </div>
 
             <div class="shul-greeting-date">
@@ -1593,7 +1591,7 @@ if (
     hasAccess('consultancy')
 ): ?>
 
-<li class="sub-menu">
+<li class="sub-menu consultancy-module-class">
 
 <a href="javascript:void(0);">
 💼
@@ -1605,7 +1603,7 @@ if (
 </a>
 
 
-<ul class="sub">
+<ul class="sub consultancy-sub">
 
 
 <li class="sub-menu">
