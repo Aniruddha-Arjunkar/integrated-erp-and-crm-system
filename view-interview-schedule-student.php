@@ -132,6 +132,7 @@ $count = mysqli_num_rows($result);
 
                     </div>
 
+                    
 
                     <!-- TODAY'S SCHEDULE BUTTON -->
                     <a
@@ -301,7 +302,7 @@ $count = mysqli_num_rows($result);
         document.addEventListener("DOMContentLoaded", function() {
 
             const searchInput = document.getElementById("txt_searchall");
-            const tableRows = document.querySelectorAll(".view-clients-table tbody tr");
+            const tableRows = document.querySelectorAll(".cons-actual-table tbody tr");
 
             if (!searchInput) {
                 return;

@@ -1661,9 +1661,10 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 22px;
+    /* margin-top: 5px; */
+    margin-bottom: 22px;
     padding-top: 18px;
-    border-top: 1px solid #eee5f3;
+    
 }
 
 .candidate-details-page .candidate-actions .btn {
@@ -1688,14 +1689,14 @@
 }
 
 .candidate-details-page .candidate-actions .btn-pca-agreed {
-    border-color: #c8acdf;
-    background: #eee2f7;
-    color: #4e176f;
+    border-color: #acdfb9;
+    background: #e2f7e9;
+    color: #276f17;
 }
 
 .candidate-details-page .candidate-actions .btn-pca-agreed:hover {
-    background: #e3d0f1;
-    color: #3c096c;
+    background: #d0f1de;
+    color: #096c2c;
 }
 
 .candidate-details-page .candidate-actions .btn-pca-not-agreed {
@@ -2359,19 +2360,30 @@
     margin: -4px 0 18px;
 }
 
-.agreement-action-primary,
-.agreement-action-schedule {
+.agreement-action-primary {
     background: linear-gradient(135deg, #7626b8, #54158c);
     color: #fff;
     box-shadow: 0 4px 11px rgba(90, 24, 154, .15);
 }
 
-.agreement-action-primary:hover,
-.agreement-action-schedule:hover {
+.agreement-action-primary:hover {
     background: linear-gradient(135deg, #842fc7, #461071);
     color: #fff;
     transform: translateY(-1px);
 }
+
+.agreement-action-schedule{
+ background: linear-gradient(135deg, #26b859, #158c39);
+    color: #fff;
+    box-shadow: 0 4px 11px rgba(90, 24, 154, .15);
+}
+
+
+.agreement-action-schedule:hover{
+background: linear-gradient(135deg, #2fc75d, #107127);
+    color: #fff;
+    transform: translateY(-1px);
+} 
 
 .agreement-action-danger {
     border-color: #edc9d0;
@@ -2386,14 +2398,14 @@
 }
 
 .agreement-action-warning {
-    border-color: #dfcce9;
-    background: #f4eafd;
-    color: #5a189a;
+    border-color: #ce2121;
+    background-image: linear-gradient(135deg, #d32f2f 0%, #8e0000 100%);
+    color: #ffffff;
 }
 
 .agreement-action-warning:hover {
-    background: #ead8f7;
-    color: #461071;
+     background-image: linear-gradient(135deg, #ba2d2d 0%, #a70303 100%);
+    color: #ffffff;
     transform: translateY(-1px);
 }
 

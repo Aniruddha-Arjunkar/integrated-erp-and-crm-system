@@ -122,7 +122,37 @@ $candidateCell = static function ($key) use ($row) {
 
             <div class="cons-table-card">
 
+            <!-- =================================================
+                     ACTION BUTTONS
+                ================================================== -->
 
+                <div class="candidate-actions">
+
+                    <a
+                        href="agreement-sent.php?id=<?= urlencode($Id); ?>"
+                        class="btn btn-pca-agreed"
+                    >
+                        PCA Agreed
+                    </a>
+
+
+                    <a
+                        href="not-interested-candidate.php?id=<?= urlencode($Id); ?>"
+                        class="btn btn-pca-not-agreed"
+                        onclick="return confirm('Are you sure you want to mark this student as not interested?');"
+                    >
+                        PCA Not Agreed
+                    </a>
+
+
+                    <a
+                        href="update-registration.php?id=<?= urlencode($Id); ?>"
+                        class="btn btn-update"
+                    >
+                        Update
+                    </a>
+
+                </div>
                 <!-- =================================================
                      PERSONAL DETAILS
                 ================================================== -->
@@ -497,37 +527,7 @@ $candidateCell = static function ($key) use ($row) {
                 </div>
 
 
-                <!-- =================================================
-                     ACTION BUTTONS
-                ================================================== -->
-
-                <div class="candidate-actions">
-
-                    <a
-                        href="agreement-sent.php?id=<?= urlencode($Id); ?>"
-                        class="btn btn-pca-agreed"
-                    >
-                        PCA Agreed
-                    </a>
-
-
-                    <a
-                        href="not-interested-candidate.php?id=<?= urlencode($Id); ?>"
-                        class="btn btn-pca-not-agreed"
-                        onclick="return confirm('Are you sure you want to mark this student as not interested?');"
-                    >
-                        PCA Not Agreed
-                    </a>
-
-
-                    <a
-                        href="update-registration.php?id=<?= urlencode($Id); ?>"
-                        class="btn btn-update"
-                    >
-                        Update
-                    </a>
-
-                </div>
+                
 
             </div>
 

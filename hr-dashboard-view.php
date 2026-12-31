@@ -25,29 +25,35 @@ $hrDateLabel = static function ($date) {
 ?>
 <link rel="stylesheet" href="css/hr-dashboard.css">
 <main class="shul-dashboard hr-dashboard">
-    <div class="shul-dashboard-header-row">
-        <div>
-            <h1 class="shul-dashboard-title">Dashboard</h1>
-            <div class="shul-dashboard-subtitle">HR · Consultancy overview</div>
+    <section class="hr-overview-hero" aria-labelledby="hr-overview-title">
+        <div class="hr-overview-copy">
+            <span class="hr-overview-eyebrow">HR MANAGEMENT OVERVIEW</span>
+            <h1 id="hr-overview-title">HR Dashboard</h1>
+            <p>Track recruitment activity, candidate progress, and team operations.</p>
         </div>
-        <div class="shul-month-picker hr-month-picker" data-year="<?= $hrChartYear ?>" data-month="<?= $hrEscape($hrSelectedMonth) ?>">
-            <button class="shul-month-trigger" id="hr-month-trigger" type="button" aria-expanded="false" aria-controls="hr-month-panel">
-                <span aria-hidden="true">📅</span> <?= $hrEscape($hrSelectedMonth ? $hrPeriodLabel : 'Select Month') ?> <span aria-hidden="true">▼</span>
-            </button>
-            <div class="shul-month-dropdown" id="hr-month-panel" hidden>
-                <div class="shul-month-header">
-                    <button type="button" id="hr-year-prev" aria-label="Previous year">‹</button>
-                    <strong id="hr-year-label"><?= $hrChartYear ?></strong>
-                    <button type="button" id="hr-year-next" aria-label="Next year">›</button>
-                </div>
-                <div class="shul-month-grid" id="hr-month-grid"></div>
-                <div class="shul-month-footer">
-                    <span>Activity date filter</span>
-                    <?php if ($hrSelectedMonth): ?><a href="homepage.php">Clear</a><?php endif; ?>
+        <div class="hr-overview-filter">
+            <span class="hr-overview-filter-label">DASHBOARD MONTH</span>
+            <div class="shul-month-picker hr-month-picker" data-year="<?= $hrChartYear ?>" data-month="<?= $hrEscape($hrSelectedMonth) ?>">
+                <button class="shul-month-trigger" id="hr-month-trigger" type="button" aria-expanded="false" aria-controls="hr-month-panel">
+                    <span aria-hidden="true">📅</span>
+                    <span><?= $hrEscape($hrSelectedMonth ? $hrPeriodLabel : 'Select Month') ?></span>
+                    <span aria-hidden="true">▼</span>
+                </button>
+                <div class="shul-month-dropdown" id="hr-month-panel" hidden>
+                    <div class="shul-month-header">
+                        <button type="button" id="hr-year-prev" aria-label="Previous year">‹</button>
+                        <strong id="hr-year-label"><?= $hrChartYear ?></strong>
+                        <button type="button" id="hr-year-next" aria-label="Next year">›</button>
+                    </div>
+                    <div class="shul-month-grid" id="hr-month-grid"></div>
+                    <div class="shul-month-footer">
+                        <span>Activity date filter</span>
+                        <?php if ($hrSelectedMonth): ?><a href="homepage.php">Clear</a><?php endif; ?>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <div class="shul-kpi-grid hr-kpi-grid" aria-label="Consultancy summary">
         <?php foreach ($hrCards as $hrIndex => $hrCard): ?>
@@ -189,6 +195,28 @@ $hrDateLabel = static function ($date) {
             <?php endif; ?>
         </section>
     </div>
-    <p class="hr-filter-note">Month filtering applies to dated activity. Company and registration totals, non-PCA records, payments, closed requirements and today’s attendance show their stated periods.</p>
+
+    <div class="hr-list-grid hr-upcoming-joinings-row">
+        <section class="hr-panel hr-list" aria-labelledby="hr-joinings-title">
+            <div class="hr-panel-heading">
+                <div><h2 id="hr-joinings-title">Upcoming Joinings</h2><p>Placed candidates expected to join next</p></div>
+                <a class="hr-view-link" href="view-placed-candidate.php">View all →</a>
+            </div>
+            <?php if ($hrUpcomingJoinings === null): ?><p class="hr-empty">Joining information is temporarily unavailable.</p>
+            <?php elseif (!$hrUpcomingJoinings): ?><p class="hr-empty">No upcoming joining dates scheduled.</p>
+            <?php else: ?>
+                <div class="hr-table-scroll"><table>
+                    <thead><tr><th>Candidate name</th><th>Company name</th><th>Job profile</th><th>Joining date</th></tr></thead>
+                    <tbody><?php foreach ($hrUpcomingJoinings as $hrRow): ?><tr>
+                        <td><strong><?= $hrEscape($hrRow['name'] ?? '—') ?></strong></td>
+                        <td><?= $hrEscape($hrRow['company_name'] ?? '—') ?></td>
+                        <td><?= $hrEscape($hrRow['job_profile'] ?? '—') ?></td>
+                        <td><?= $hrEscape($hrDateLabel($hrRow['joining_date'] ?? null)) ?></td>
+                    </tr><?php endforeach; ?></tbody>
+                </table></div>
+            <?php endif; ?>
+        </section>
+    </div>
+    <p class="hr-filter-note">Month filtering applies to dated activity. Company and registration totals, non-PCA records, payments, closed requirements and today’s attendance show their stated periods. Upcoming interviews and joinings show the next scheduled dates.</p>
 </main>
 <script defer src="js/hr-dashboard.js"></script>
