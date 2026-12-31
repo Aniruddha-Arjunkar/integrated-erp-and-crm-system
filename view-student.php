@@ -386,10 +386,7 @@ include 'header.php';
                     "txt_searchall"
                 );
 
-            const table =
-                document.getElementById(
-                    "studentsTable"
-                );
+            const table = document.getElementById("studentsTable");
 
             if (
                 !searchInput ||

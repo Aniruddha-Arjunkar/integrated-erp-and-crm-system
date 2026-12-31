@@ -1,9 +1,168 @@
 .hr-dashboard {
-    --hr-blue: #1552ca;
-    --hr-text: #1e293b;
-    --hr-muted: #64748b;
-    --hr-line: #e7edf5;
+    --hr-blue: #6d28d9;
+    --hr-text: #28143b;
+    --hr-muted: #766780;
+    --hr-line: #eadff2;
+    --hr-purple: #6d28d9;
+    --hr-purple-dark: #4c1d95;
+    --hr-purple-soft: #f5effb;
     padding-bottom: 44px;
+}
+
+.hr-overview-hero {
+    position: relative;
+    display: flex;
+    min-height: 140px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 2px 0 16px;
+    padding: 23px 27px;
+    overflow: visible;
+    border-radius: 18px;
+    background: radial-gradient(circle at 82% 2%, rgba(255, 255, 255, .16), transparent 27%), linear-gradient(118deg, #4c1d95 0%, #6d28d9 56%, #8b5ac2 100%);
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(76, 29, 149, .2);
+    animation: hr-enter .55s both;
+}
+
+.hr-overview-hero::before {
+    position: absolute;
+    top: -90px;
+    right: 185px;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22px rgba(255, 255, 255, .035), 0 0 0 45px rgba(255, 255, 255, .025);
+    content: "";
+    pointer-events: none;
+    animation: hr-hero-drift 18s ease-in-out infinite alternate;
+}
+
+.hr-overview-copy,
+.hr-overview-filter {
+    position: relative;
+    z-index: 21;
+}
+
+.hr-overview-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #eadbff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.hr-overview-copy h1 {
+    margin: 8px 0 5px;
+    color: #fff;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 850;
+    letter-spacing: -.65px;
+    line-height: 1.1;
+}
+
+.hr-overview-copy p {
+    margin: 0;
+    color: #f0e6ff;
+    font-size: 12px;
+}
+
+.hr-overview-filter {
+    min-width: 250px;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .12);
+    backdrop-filter: blur(10px);
+}
+
+.hr-overview-filter-label {
+    display: block;
+    margin: 0 0 7px 3px;
+    color: #f1e7ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.hr-overview-filter .shul-month-picker {
+    position: relative;
+}
+
+.hr-overview-filter .shul-month-trigger {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 9px;
+    background: #fff;
+    color: #40205d;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(40, 20, 59, .12);
+}
+
+.hr-overview-filter .shul-month-trigger:hover {
+    background: #faf6ff;
+    color: #4c1d95;
+}
+
+.hr-overview-filter .shul-month-dropdown {
+    position: absolute;
+    z-index: 1000;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 285px;
+    padding: 14px;
+    border: 1px solid #e5d5f1;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 16px 36px rgba(45, 18, 71, .2);
+}
+
+.hr-overview-filter .shul-month-header {
+    margin-bottom: 13px;
+    padding: 7px 9px;
+    border-left: 4px solid #7e22ce;
+    border-radius: 7px;
+    background: #f3e8ff;
+    color: #4c1d95;
+}
+
+.hr-overview-filter .shul-month-header button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #e2d6ed;
+    border-radius: 7px;
+    background: #fff;
+    color: #4c1d95;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.hr-overview-filter .shul-month-grid button:hover,
+.hr-overview-filter .shul-month-grid button.selected {
+    border-color: #6d28d9;
+    background: #6d28d9;
+    color: #fff;
+}
+
+.hr-overview-filter .shul-month-footer {
+    color: #8a7c91;
+}
+
+.hr-overview-filter .shul-month-footer a {
+    color: #6d28d9;
+    font-weight: 750;
 }
 
 .hr-dashboard a {
@@ -13,7 +172,7 @@
 .hr-dashboard a:focus-visible,
 .hr-dashboard button:focus-visible,
 .hr-dashboard summary:focus-visible {
-    outline: 3px solid #818cf8;
+    outline: 3px solid #c4b5fd;
     outline-offset: 3px;
 }
 
@@ -30,7 +189,7 @@
 }
 
 .hr-dashboard .shul-month-footer a {
-    color: #4f46e5;
+    color: var(--hr-purple);
     font-weight: 700;
 }
 
@@ -361,7 +520,7 @@
 }
 
 .hr-view-link {
-    color: #4f46e5;
+    color: var(--hr-purple);
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
@@ -369,7 +528,7 @@
 }
 
 .hr-view-link:hover {
-    color: #3730a3;
+    color: var(--hr-purple-dark);
     text-decoration: underline;
 }
 
@@ -382,10 +541,55 @@
 }
 
 .hr-dashboard th {
-    background: #f1f5fb;
-    color: #475569;
+    background: linear-gradient(120deg, #5b21b6, #7e22ce);
+    color: #fff;
     font-weight: 650;
     white-space: nowrap;
+}
+
+.hr-dashboard .hr-table-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #b794d6 #f7f2fa;
+}
+
+.hr-dashboard .hr-panel {
+    border-color: var(--hr-line);
+    box-shadow: 0 8px 25px rgba(76, 29, 149, .055);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.hr-dashboard .hr-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 30px rgba(76, 29, 149, .09);
+}
+
+.hr-dashboard .hr-pipeline-item {
+    border-color: #e8edf5;
+    background: #f8fafc;
+}
+
+.hr-dashboard .hr-kpi {
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+.hr-dashboard .hr-kpi:hover {
+    border-color: #d7b9ed;
+    box-shadow: 0 13px 28px rgba(76, 29, 149, .14);
+}
+
+.hr-overview-hero {
+    isolation: isolate;
+    z-index: 20;
+}
+
+@keyframes hr-hero-drift {
+    from {
+        transform: translate3d(-7px, 3px, 0) scale(.98);
+    }
+
+    to {
+        transform: translate3d(14px, -5px, 0) scale(1.04);
+    }
 }
 
 .hr-dashboard th,
@@ -423,6 +627,15 @@
     color: var(--hr-muted);
     font-size: 11px;
     line-height: 1.5;
+}
+
+.hr-upcoming-joinings-row {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 17px;
+}
+
+.hr-upcoming-joinings-row table {
+    min-width: 700px;
 }
 
 @keyframes hr-enter {
@@ -489,6 +702,27 @@
 }
 
 @media (max-width: 560px) {
+    .hr-overview-hero {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 17px;
+        padding: 20px;
+    }
+
+    .hr-overview-filter {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .hr-overview-filter .shul-month-dropdown {
+        width: min(285px, calc(100vw - 52px));
+    }
+
+    .hr-overview-hero::before {
+        right: -100px;
+    }
+
     .hr-dashboard .shul-dashboard-header-row {
         align-items: flex-start;
         flex-wrap: wrap;

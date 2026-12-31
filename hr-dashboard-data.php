@@ -82,6 +82,13 @@ $hrUpcoming = $hrQuery("SELECT a.name, p.company_name, p.position, p.interview_d
     FROM tbl_placement p " . $hrLatestJoin . "
     WHERE p.interview_status IN ('Scheduled', 'Rescheduled') AND p.interview_date >= CURDATE()
     ORDER BY p.interview_date ASC, p.interview_time ASC LIMIT 5");
+$hrUpcomingJoinings = $hrQuery("SELECT a.name, p.company_name, p.position AS job_profile, p.joining_date
+    FROM tbl_placement p
+    JOIN tbl_agreement a ON a.Id = p.candidate_id
+    WHERE p.interview_status = 'Placed'
+      AND p.joining_date IS NOT NULL
+      AND p.joining_date >= CURDATE()
+    ORDER BY p.joining_date ASC, a.name ASC LIMIT 5");
 
 $hrSeries = [];
 $hrChartQueries = [
